@@ -1,0 +1,11 @@
+glfw==2.11.1
+gymnasium==1.2.3
+h5py==3.16.0
+metaworld==3.0.0
+mujoco==3.3.7
+numpy==1.26.4
+panda-gym==3.0.7
+pillow==11.3.0
+pybullet==3.2.7
+pyopengl==3.1.10
+scipy==1.13.1

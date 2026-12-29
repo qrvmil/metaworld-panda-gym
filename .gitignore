@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+frames/
+runs/
+unseen_assets/
+.DS_Store
