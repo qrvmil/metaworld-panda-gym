@@ -14,6 +14,9 @@ SUPPORT = (1, 4, 7)
 
 
 def row(task, suite):
+    if suite == "libero_object":
+        obj = {0: "alphabet_soup", 3: "bbq_sauce", 4: "ketchup"}[task]
+        return f"pick_up_the_{obj}_and_place_it_in_the_basket"
     if suite != "libero_90":
         raise ValueError(suite)
     return json.loads(Path(__file__).with_name("libero90.json").read_text())[str(task)]

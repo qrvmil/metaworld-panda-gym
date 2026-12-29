@@ -97,8 +97,18 @@ class Worker:
             self.env.close()
 
 
-def worker(conn, res, sparse):
-    if os.environ.get("SIM_BACKEND") in ("metaworld", "panda_gym"):
+def worker(conn, res, sparse, worker_type=None):
+    if worker_type is not None:
+        env = worker_type(res, sparse)
+    elif os.environ.get("SIM_BACKEND") == "industry":
+        from studies.libero_shift.industry_worker import IndustryWorker
+
+        env = IndustryWorker(res, sparse)
+    elif os.environ.get("SIM_BACKEND") == "libero_x":
+        from studies.libero_x.worker import XWorker
+
+        env = XWorker(res, sparse)
+    elif os.environ.get("SIM_BACKEND") in ("metaworld", "panda_gym"):
         if os.environ.get("VLA_POSE_ALL") == "1":
             from benchmarks.pose import PoseWorker
 
@@ -137,7 +147,7 @@ def worker(conn, res, sparse):
         conn.close()
 
 
-def serve(fd, n, res, sparse):
+def serve(fd, n, res, sparse, *, worker_type=None):
     if os.environ.get("SIM_BACKEND") not in ("metaworld", "panda_gym"):
         import importlib
 
@@ -150,7 +160,7 @@ def serve(fd, n, res, sparse):
     try:
         for i in range(n):
             parent, child = ctx.Pipe()
-            p = ctx.Process(target=worker, args=(child, res, sparse))
+            p = ctx.Process(target=worker, args=(child, res, sparse, worker_type))
             p.start()
             child.close()
             pipes.append(parent)
@@ -184,7 +194,7 @@ def serve(fd, n, res, sparse):
 
 
 class Pool:
-    def __init__(self, n, res=256, sparse=True):
+    def __init__(self, n, res=256, sparse=True, *, script=__file__):
         self.n, self.res = n, res
         self.tracks = {}
         self.motion = {}
@@ -193,7 +203,7 @@ class Pool:
         env = dict(os.environ)
         env["PYTHONPATH"] = os.environ.get("SIM_PYTHONPATH", os.environ.get("PYTHONPATH", ""))
         env["CUDA_VISIBLE_DEVICES"] = os.environ.get("SIM_CUDA_VISIBLE_DEVICES", "0")
-        cmd = [os.environ["SIM"], str(Path(__file__).resolve()), str(fd), str(n), str(res), str(int(sparse))]
+        cmd = [os.environ["SIM"], str(Path(script).resolve()), str(fd), str(n), str(res), str(int(sparse))]
         self.proc = subprocess.Popen(cmd, pass_fds=(fd,), env=env)
         child.close()
 

@@ -1,0 +1,65 @@
+scope,label,mode,n,success,sr_pct,correct_task_head_routes,protocol_valid_n
+all,all,auto_old,54,0,0.0,0,54
+all,all,auto_new,54,3,5.5556,46,54
+all,all,b1,54,3,5.5556,0,54
+all,all,copy,54,0,0.0,0,54
+category,Camera Viewpoints,auto_old,18,0,0.0,0,18
+category,Camera Viewpoints,auto_new,18,1,5.5556,14,18
+category,Camera Viewpoints,b1,18,1,5.5556,0,18
+category,Camera Viewpoints,copy,18,0,0.0,0,18
+category,Robot Initial States,auto_old,18,0,0.0,0,18
+category,Robot Initial States,auto_new,18,1,5.5556,18,18
+category,Robot Initial States,b1,18,1,5.5556,0,18
+category,Robot Initial States,copy,18,0,0.0,0,18
+category,Language Instructions,auto_old,18,0,0.0,0,18
+category,Language Instructions,auto_new,18,1,5.5556,14,18
+category,Language Instructions,b1,18,1,5.5556,0,18
+category,Language Instructions,copy,18,0,0.0,0,18
+base_task,4,auto_old,18,0,0.0,0,18
+base_task,4,auto_new,18,0,0.0,15,18
+base_task,4,b1,18,0,0.0,0,18
+base_task,4,copy,18,0,0.0,0,18
+base_task,3,auto_old,18,0,0.0,0,18
+base_task,3,auto_new,18,2,11.1111,17,18
+base_task,3,b1,18,2,11.1111,0,18
+base_task,3,copy,18,0,0.0,0,18
+base_task,0,auto_old,18,0,0.0,0,18
+base_task,0,auto_new,18,1,5.5556,14,18
+base_task,0,b1,18,1,5.5556,0,18
+base_task,0,copy,18,0,0.0,0,18
+base_task_category,4: Camera Viewpoints,auto_old,6,0,0.0,0,6
+base_task_category,4: Camera Viewpoints,auto_new,6,0,0.0,6,6
+base_task_category,4: Camera Viewpoints,b1,6,0,0.0,0,6
+base_task_category,4: Camera Viewpoints,copy,6,0,0.0,0,6
+base_task_category,4: Robot Initial States,auto_old,6,0,0.0,0,6
+base_task_category,4: Robot Initial States,auto_new,6,0,0.0,6,6
+base_task_category,4: Robot Initial States,b1,6,0,0.0,0,6
+base_task_category,4: Robot Initial States,copy,6,0,0.0,0,6
+base_task_category,4: Language Instructions,auto_old,6,0,0.0,0,6
+base_task_category,4: Language Instructions,auto_new,6,0,0.0,3,6
+base_task_category,4: Language Instructions,b1,6,0,0.0,0,6
+base_task_category,4: Language Instructions,copy,6,0,0.0,0,6
+base_task_category,3: Camera Viewpoints,auto_old,6,0,0.0,0,6
+base_task_category,3: Camera Viewpoints,auto_new,6,1,16.6667,6,6
+base_task_category,3: Camera Viewpoints,b1,6,1,16.6667,0,6
+base_task_category,3: Camera Viewpoints,copy,6,0,0.0,0,6
+base_task_category,3: Robot Initial States,auto_old,6,0,0.0,0,6
+base_task_category,3: Robot Initial States,auto_new,6,1,16.6667,6,6
+base_task_category,3: Robot Initial States,b1,6,1,16.6667,0,6
+base_task_category,3: Robot Initial States,copy,6,0,0.0,0,6
+base_task_category,3: Language Instructions,auto_old,6,0,0.0,0,6
+base_task_category,3: Language Instructions,auto_new,6,0,0.0,5,6
+base_task_category,3: Language Instructions,b1,6,0,0.0,0,6
+base_task_category,3: Language Instructions,copy,6,0,0.0,0,6
+base_task_category,0: Camera Viewpoints,auto_old,6,0,0.0,0,6
+base_task_category,0: Camera Viewpoints,auto_new,6,0,0.0,2,6
+base_task_category,0: Camera Viewpoints,b1,6,0,0.0,0,6
+base_task_category,0: Camera Viewpoints,copy,6,0,0.0,0,6
+base_task_category,0: Robot Initial States,auto_old,6,0,0.0,0,6
+base_task_category,0: Robot Initial States,auto_new,6,0,0.0,6,6
+base_task_category,0: Robot Initial States,b1,6,0,0.0,0,6
+base_task_category,0: Robot Initial States,copy,6,0,0.0,0,6
+base_task_category,0: Language Instructions,auto_old,6,0,0.0,0,6
+base_task_category,0: Language Instructions,auto_new,6,1,16.6667,6,6
+base_task_category,0: Language Instructions,b1,6,1,16.6667,0,6
+base_task_category,0: Language Instructions,copy,6,0,0.0,0,6

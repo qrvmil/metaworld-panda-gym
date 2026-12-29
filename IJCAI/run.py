@@ -1,4 +1,5 @@
 import argparse
+import csv
 import json
 import os
 import shlex
@@ -20,7 +21,14 @@ def parse(argv=None):
     p = argparse.ArgumentParser(
         description="One demonstration per unseen task. A plan runs by default.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""Examples
+        epilog="""From IJCAI use python run.py --list for the complete experiment index.
+SIM selects the simulator interpreter. Use --sim-python to override it.
+For transfer studies prepare the LIBERO-90 bank first. For Industry run libero8 adapt as well.
+
+Examples
+  python run.py libero_x --help
+  python run.py libero_plus --help
+  python run.py libero_industry --help
   python run.py panda2
   python run.py libero85 --model smolvla
   python run.py panda2 all --sim-python /path/to/sim/bin/python
@@ -385,5 +393,23 @@ def run(a):
             report(a.root / "results" / label(a), a.spec, dst, a.steps, a.method)
 
 
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else argv
+    if args == ["--list"]:
+        with (ROOT / "EXPERIMENTS.csv").open(newline="") as stream:
+            for row in csv.DictReader(stream):
+                print(f"{row['Benchmark']} / {row['Experiment']}    {row['Command']}")
+        return
+    if args and args[0] == "libero_x":
+        from studies.libero_x.experiment import main as transfer
+
+        return transfer(args[1:])
+    if args and args[0] in ("libero_plus", "libero_industry"):
+        from studies.libero_shift.experiment import main as shifted
+
+        return shifted(args[0].removeprefix("libero_"), args[1:])
+    return run(parse(args))
+
+
 if __name__ == "__main__":
-    run(parse())
+    main()

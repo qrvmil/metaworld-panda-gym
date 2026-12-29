@@ -355,10 +355,13 @@ def trial_variant(model, routers, task, mode, a):
     return None, key
 
 
-def run(a, variant_loader=load_variants):
+def run(a, variant_loader=load_variants, *, pool_factory=Pool):
     config = {k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items()}
     random_env = a.suite in ("metaworld", "panda_gym")
-    assert random_env or a.suite == "libero_90"
+    x_transfer = a.suite == "libero_x" and os.environ.get("SIM_BACKEND") == "libero_x"
+    assert random_env or x_transfer or a.suite == "libero_90"
+    if x_transfer:
+        assert a.resolution == 256 and a.horizon == 1200 and a.pair_modes
     if random_env:
         from benchmarks.protocol import PANEL, PLAN, RESOLUTION, SEED, file_sha, require
 
@@ -381,7 +384,7 @@ def run(a, variant_loader=load_variants):
         }
         config.pop("horizon")
     if getattr(a, "pair_modes", False):
-        assert random_env or (a.suite == "libero_90" and not os.environ.get("SIM_BACKEND"))
+        assert random_env or x_transfer or (a.suite == "libero_90" and not os.environ.get("SIM_BACKEND"))
     config["wrist"] = os.environ.get("VLA_WRIST") == "1"
     if os.environ.get("VLA_POSE_ALL") == "1":
         config["pose_all"] = True
@@ -403,7 +406,7 @@ def run(a, variant_loader=load_variants):
     if expected == len(done) and (a.out / "summary.json").exists():
         print("already complete", expected)
         return
-    pool = Pool(a.workers, a.resolution, sparse=not a.dense)
+    pool = pool_factory(a.workers, a.resolution, sparse=not a.dense)
     try:
         if a.branches:
             model = Branches(a.branches, a.branch_step, a.tasks[0])
@@ -501,7 +504,7 @@ def camera_resolution(suite, explicit):
     return 128 if suite == "libero_90" else 256
 
 
-if __name__ == "__main__":
+def parse(argv=None):
     p = argparse.ArgumentParser()
     inp = p.add_mutually_exclusive_group(required=True)
     inp.add_argument("--single", type=Path)
@@ -554,8 +557,12 @@ if __name__ == "__main__":
         "--capture", type=int, default=0, help="Record both cameras every replan for the first N starts."
     )
     p.add_argument("--out", type=Path, required=True)
-    args = p.parse_args()
+    args = p.parse_args(argv)
     args.resolution = camera_resolution(args.suite, args.resolution)
     if hasattr(args, "pre_resize") and args.resolution <= args.pre_resize:
         p.error("The pre-resize control requires an explicit --resolution 256")
-    run(args)
+    return args
+
+
+if __name__ == "__main__":
+    run(parse())

@@ -1,0 +1,21 @@
+Benchmark,Experiment,Protocol,Command,Results
+LIBERO-90,Discovery,5 pretrain + 8 unseen,python run.py libero8 all,results/data/libero.csv
+LIBERO-90,Held out,5 pretrain + 12 different unseen,python run.py libero12 all,results/data/libero.csv
+LIBERO-90,All other tasks,5 pretrain + 85 unseen including both smaller sets,python run.py libero85 all,results/summary.csv
+LIBERO-90,Model transfer,SmolVLA on the same 85 unseen tasks,python run.py libero85 all --model smolvla,results/summary.csv
+LIBERO-90,Sequential Full SFT,Train the shared model successively on new tasks,python run.py libero8 all --method full-sft,results/summary.csv
+LIBERO-90,Independent Full SFT,Reset the full model for each task after pretraining,python run.py libero8 adapt --method full-sft --reset-task 48,
+LIBERO-90,LoRA,Rank 16 inside the head after bank creation,python run.py libero8 adapt --method lora --lora-lr 0.001,results/data/lora.csv
+LIBERO-90,Initialization,Retain existing routes and initialize new heads from pretrain,python run.py libero8 adapt --no-surrogate,results/surrogate.csv
+LIBERO-X,Cross-dataset transfer,Add 12 X heads to an existing LIBERO-90 bank,python run.py libero_x all,results/libero_x.csv
+LIBERO-Plus,Camera and robot starts and instructions,Adapt on three clean Object tasks and test 54 variants,python run.py libero_plus all,results/libero_plus.csv
+LIBERO-Industry,Test only,Use the expanded 5+8 LIBERO-90 bank on three tasks,python run.py libero_industry all,results/libero_industry.csv
+Meta-World,Original split,5 pretrain + 6 unseen,python run.py metaworld all --steps 200 500 1000 2000,results/one_shot.csv
+Meta-World,Skill transfer,Pick and Place replaces Drawer Close with Push held out,python run.py metaworld_pick all --steps 200 500 1000 2000,
+Panda-Gym,Original split,5 pretrain + Flip unseen,python run.py panda5 all --steps 200 500 1000 2000,results/steps.csv
+Panda-Gym,Flip with wrist rotation,Only the unseen Flip task uses the new controller,python run.py panda5 all --wrist --steps 200 500 1000 2000,results/data/flip.csv
+Panda-Gym,Two pretrain tasks,Push and Pick and Place + 4 unseen,python run.py panda2 all --steps 200 500 1000 2000,results/one_shot.csv
+Panda-Gym,Three pretrain tasks,Add wrist-controlled Flip and keep 3 unseen,python run.py panda3 all --steps 200 500 1000 2000,results/panda_transfer.csv
+Panda-Gym,Shared controller,Pose control on all six tasks with native gripper availability,python run.py panda_pose all --steps 200 500 1000 2000,
+Panda-Gym,Diagnostic only,Compare training scenes with held-out starts under frozen weights,python -m analysis.panda_starts --sim-python /path/to/sim/bin/python,
+All,Rebuild paper tables,Use checked study data with no training,python -m analysis.tables,results/summary.csv

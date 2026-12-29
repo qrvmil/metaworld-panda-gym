@@ -66,9 +66,8 @@ class RandomWorker:
             for f, h in m.get("qr_code", {}).items():
                 require(file_sha(Path(__file__).with_name(f)) == h, "Changed simulator code")
         require(sha256 == self.meta["states_sha256"] and index in self.meta["starts"], "Wrong state bank")
-        expected = self.meta["eval_records"][index]
-        s = start_seed(suite, task, "check" if self.meta["setup_only"] else "eval", index)
-        require(s == expected["seed"], "Wrong episode seed")
+        expected = self.start_record(index)
+        s = expected["seed"]
         images, info = self.env.reset(s)
         check_images(images)
         require(
@@ -92,6 +91,12 @@ class RandomWorker:
             native_action_dim=self.action_dim,
         )
         return images.tobytes(), self.steps, self.success
+
+    def start_record(self, index):
+        expected = self.meta["eval_records"][index]
+        s = start_seed(self.suite, self.tid, "check" if self.meta["setup_only"] else "eval", index)
+        require(s == expected["seed"], "Wrong episode seed")
+        return expected
 
     def step(self, chunk):
         require(self.env is not None and not self.done, "Reset required")
