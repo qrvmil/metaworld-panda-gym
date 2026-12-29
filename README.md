@@ -1,6 +1,6 @@
 # Meta-World и Panda-Gym
 
-[**Открыть интерактивную галерею**](https://qrvmil.github.io/metaworld-panda-gym/) · [Код обучения](https://github.com/qrvmil/metaworld-panda-gym/tree/training)
+[**Открыть интерактивную галерею**](https://qrvmil.github.io/metaworld-panda-gym/) · [**Датасет на Hugging Face**](https://huggingface.co/datasets/qrvmil/metaworld-panda-gym) · [Код обучения](https://github.com/qrvmil/metaworld-panda-gym/tree/training)
 
 В галерее можно сравнить первые кадры 500 обучающих и 500 тестовых эпизодов с двух камер, посмотреть координаты объектов и видео первой пары для каждой из десяти задач.
 
@@ -10,6 +10,16 @@
 |---|---|---|
 | [Meta-World](configs/metaworld.json) | Drawer Open, Drawer Close, Button Press, Window Open, Faucet Open | Window Close, Faucet Close, Button Press Topdown, Door Open, Push, Pick Place |
 | [Panda-Gym](configs/panda_gym.json) | Reach, Push, Slide, Pick and Place, Stack | Flip |
+
+## Данные эксперимента
+
+В датасете три выборки. В `train` входят 500 демонстраций с кадрами двух камер (HDF5), состояниями и действиями. В `eval` собраны 1 500 попыток на знакомых задачах, в `unseen` ещё 2 100 на новых. Для обеих оценок сохранены действия, seed и результаты. Таблицы Parquet можно загрузить отдельно от изображений.
+
+```python
+from datasets import load_dataset
+
+ds = load_dataset("qrvmil/metaworld-panda-gym")
+```
 
 ## Быстрый старт
 
