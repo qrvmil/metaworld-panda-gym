@@ -400,6 +400,10 @@ def main(argv=None):
             for row in csv.DictReader(stream):
                 print(f"{row['Benchmark']} / {row['Experiment']}    {row['Command']}")
         return
+    if args and args[0] in ("libero_controls", "libero_location20", "libero_location65"):
+        from studies.libero_controls import main as controls
+
+        return controls(args[0], args[1:])
     if args and args[0] == "libero_x":
         from studies.libero_x.experiment import main as transfer
 

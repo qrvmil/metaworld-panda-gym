@@ -56,7 +56,7 @@ def demo_indices(n, cap):
     return np.rint(np.linspace(0, n - 1, cap)).astype(int)
 
 
-def prepare(task, suite, frames, raw, init, dest, support_only=None):
+def prepare(task, suite, frames, raw, init, dest, support_only=None, *, held_out=False):
     t0 = time.perf_counter()
     name = row(task, suite)
     prompt = (
@@ -146,7 +146,7 @@ def prepare(task, suite, frames, raw, init, dest, support_only=None):
         diversity=diversity(xyz, acts) if len(acts) > 1 else None,
         seconds=round(time.perf_counter() - t0, 3),
     )
-    meta["split"] = "pretrain" if support_only is None else "unseen"
+    meta["split"] = "unseen" if held_out or support_only is not None else "pretrain"
     if support_only is not None:
         meta["support_only"] = support_only
     (d / "meta.json").write_text(json.dumps(meta, indent=2))

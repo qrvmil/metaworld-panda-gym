@@ -9,6 +9,7 @@ from pathlib import Path
 
 from analysis.panda_starts import control
 from run import ROOT, main
+from studies.libero_controls import commands, paired, plan
 from studies.libero_shift.experiment import ADDED, INDUSTRY, SOURCES, industry_results
 
 
@@ -27,6 +28,45 @@ class StudyTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()) as output:
                 main([name])
             self.assertIn("Stages", output.getvalue())
+
+    def test_controls_separate_data_depth_and_location(self):
+        tasks, modes, offset = plan("libero_controls")
+        self.assertEqual(len(tasks), 20)
+        self.assertEqual(offset, 20)
+        self.assertEqual(set(modes.values()), {(1, 1), (10, 1), (20, 1), (40, 1), (1, 3), (1, 6)})
+        rest, locations, start = plan("libero_location65")
+        self.assertEqual((len(rest), len(set(rest + tasks)), start), (65, 85, 0))
+        self.assertEqual(rest[:4] + rest[-4:], [79, 2, 34, 16, 40, 64, 15, 21])
+        self.assertEqual(list(locations), ["layer18", "layer17"])
+        self.assertEqual(plan("libero_location20")[0], tasks)
+        for stage, _, args in commands("libero_location20"):
+            self.assertEqual("--isolated" in args, stage == "adapt")
+
+    def test_controls_reject_unmatched_starts_and_missing_rows(self):
+        tasks, modes, offset = plan("libero_controls")
+        rows = [
+            dict(
+                task=t,
+                index=i,
+                suite="libero_90",
+                seed=7,
+                success=m == "b3",
+                steps=400,
+                head=f"{t}_{m}",
+                mode=m,
+                initial_sha=f"{t}-{i}",
+            )
+            for t in tasks
+            for m in modes
+            for i in range(offset, offset + 10)
+        ]
+        scores = {r["mode"]: r for r in paired("libero_controls", rows) if r["task"] == "Mean"}
+        self.assertEqual(scores["b3"]["wins_vs_head"], 200)
+        with self.assertRaises(AssertionError):
+            paired("libero_controls", rows[1:])
+        rows[-1]["initial_sha"] = "changed"
+        with self.assertRaises(AssertionError):
+            paired("libero_controls", rows)
 
     def test_no_industry_adaptation(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
