@@ -1,47 +1,49 @@
-# Meta-World и Panda-Gym
+# Обучение специалистов MergeVLA
 
-Настройки 17 задач, просмотр стартовых сцен и сбор обучающих демонстраций на Python 3.11. Для работы с симуляторами достаточно CPU. Веса и обучающие данные в репозиторий не входят.
+[Интерактивная галерея](https://qrvmil.github.io/metaworld-panda-gym/) · [Конфиги симуляторов](configs/) · [Код обучения](training/train.py) · [Мердж](training/combine.py)
 
-| Конфиг | Задачи обучения и оценки | Только оценка |
-|---|---|---|
-| [Meta-World](configs/metaworld.json) | Drawer Open, Drawer Close, Button Press, Window Open, Faucet Open | Window Close, Faucet Close, Button Press Topdown, Door Open, Push, Pick Place |
-| [Panda-Gym](configs/panda_gym.json) | Reach, Push, Slide, Pick and Place, Stack | Flip |
+В каждой среде пять политик обучались независимо из одной инициализации Prismatic Qwen2.5 0.5B с DINOv2 и SigLIP. На задачу использовали 50 успешных демонстраций и 1 000 обновлений AdamW. Два микробатча по 8 примеров дают эффективный батч 16. Скорость обучения 0,0002. LoRA с рангом 64 и alpha 128. На вход идут два изображения, состояние захвата и инструкция. Модель предсказывает восемь действий по семь компонент.
 
-## Быстрый старт
+## Запуск
 
-Из корня проекта в Linux с Python 3.11 и OpenGL выполните команды ниже. Для сервера без дисплея нужен EGL с поддержкой OpenGL, например Mesa.
+Нужны Linux x86-64, Bash, Git, curl, uv, EGL с Mesa для рендера и CUDA с поддержкой BF16 для обучения. Для установки требуется доступ к GitHub, PyPI и Hugging Face. Скрипт создаёт окружение Python 3.11, загружает закреплённые версии [MergeVLA](https://github.com/MergeVLA/MergeVLA/tree/5ef0e0d09af166d6e6c7128e0189cc0c5896737c), dlimp, базовую модель и вспомогательные файлы. Контрольные точки специалистов в репозиторий не входят.
 
 ```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-export MUJOCO_GL=egl
-python preview.py drawer-open-v3 --split train
-python preview.py drawer-open-v3 --split eval
-python preview.py PandaPush-v3 --split eval --index 2
+git clone --branch training --single-branch https://github.com/qrvmil/metaworld-panda-gym.git
+cd metaworld-panda-gym/training
+bash setup.sh
+bash run.sh base
+bash run.sh collect 0
+bash run.sh smoke 0
+bash run.sh train 0
 ```
 
-В папке `frames/` появятся PNG с общим планом слева и камерой у захвата справа. Индекс стартового состояния от 0 до 49. Каждый кадр имеет размер 256 × 256 до аугментации.
+Команда `smoke` выполняет два обновления и сохраняет их отдельно. Для первой задачи выше выбрана Drawer Open. В одной оболочке для каждого запуска можно указать общий абсолютный путь через `export W=/path/to/workspace` перед установкой. По умолчанию используется каталог `training/runs`.
 
-Для PandaFlip нужна [текстура из Panda-Gym 3.0.7](https://github.com/qgallouedec/panda-gym/blob/v3.0.7/panda_gym/assets/colored_cube.png). В установленном пакете она отсутствовала. Код сверяет SHA256 файла.
+| ID | Meta-World | ID | Panda-Gym |
+|---|---|---|---|
+| 0 | Drawer Open | 5 | Reach |
+| 1 | Drawer Close | 6 | Push |
+| 2 | Button Press | 7 | Slide |
+| 3 | Window Open | 8 | Pick and Place |
+| 4 | Faucet Open | 9 | Stack |
+
+После первого примера оставшиеся специалисты и два независимых мерджа запускаются так.
 
 ```bash
-mkdir -p unseen_assets
-curl -fL https://raw.githubusercontent.com/qgallouedec/panda-gym/v3.0.7/panda_gym/assets/colored_cube.png -o unseen_assets/colored_cube.png
-python preview.py all --split eval
+set -e
+for id in {1..9}
+do
+  bash run.sh collect "$id"
+  bash run.sh train "$id"
+done
+bash run.sh merge mw
+bash run.sh merge panda
 ```
 
-## Стартовые состояния
+## Воспроизведение
 
-В JSON заданы камеры, разрешение, инструкции, горизонт и точные списки seed. Для каждой обучающей задачи сохранены 50 принятых демонстраций и 50 отдельных стартов оценки. Для семи новых задач доступны только старты оценки. Одинаковый индекс в двух выборках соответствует разным сценам.
-
-[Адаптеры сред](sims.py) используют штатные диапазоны случайных позиций закреплённых версий пакетов. В Meta-World при каждом сбросе обновляется вектор рандомизации. В Panda-Gym используется управление захватом в декартовых координатах, рендерер Tiny и оранжевые метки целей на обучающих задачах. Для Flip дополнительно фиксируется генератор ориентации SciPy. Для каждого эпизода оценки в Panda-Gym создавайте новый экземпляр среды.
-
-## Сбор демонстраций
-
-```bash
-python collect.py mw 0 --out runs
-python collect.py panda 1 --out runs
-```
-
-Индексы 0–4 соответствуют порядку задач обучения в таблице. Сборщик перебирает исходную последовательность кандидатов, отсеивает короткие траектории и те, где при повторе меняется шаг успеха и сохраняет первые 50 принятых в `runs/data/<suite>/<index>/demos.h5`. Для просмотра уже зафиксированных стартов используйте `preview.py`. При изменении физического движка или платформы список заново принятых эпизодов может отличаться.
+- В каталоге [training](training/) лежат исходные файлы сбора данных и обучения. Сборщик сохраняет HDF5 в `$W/data`. Используйте именно его при обучении. Проверка манифеста учитывает SHA256 исходного адаптера среды. Скрипты в корне предназначены для отдельного просмотра конфигураций.
+- [Выборка и аугментации](training/train_input.py) используют seed 7–11 внутри каждой среды. Общая инициализация имеет seed 2176. Обучение записывает промежуточный чекпоинт каждые 200 обновлений. Для продолжения прерванного обучения повторите `bash run.sh train ID` с тем же каталогом. Итоговые веса лежат в `$W/training/{mw,panda}/0..4/final.pt`.
+- Скрипт мерджа собирает TIES Sum без обрезки, маски TALL с λ = 0,6 и голову с отдельным последним блоком для каждого специалиста. Выход лежит в `$W/bundle/{mw,panda}`. Калибровка роутера и эвал в эту ветку не входят.
+- [Версии пакетов](training/requirements.lock) сохранены из эксперимента. Для запуска вне Slurm добавлены обёртки установки и запуска. Они задают локальные идентификаторы для исходных скриптов. Смена GPU, драйверов и системных библиотек может влиять на воспроизводимость.

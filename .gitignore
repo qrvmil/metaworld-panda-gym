@@ -4,3 +4,7 @@ frames/
 runs/
 unseen_assets/
 .DS_Store
+/training/author/
+/training/dlimp/
+*.pt
+*.h5
