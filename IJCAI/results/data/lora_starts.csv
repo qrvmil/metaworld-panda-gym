@@ -1,0 +1,7 @@
+panel,role,starts,paired_starts_per_task,scenes,head_pretrain_pct,head_unseen_pct,lora_pretrain_pct,lora_unseen_pct,head_minus_lora_pp,scene_ci_low_pp,scene_ci_high_pp
+8,selection,0-19,20,7,83,51.875,83,41.875,10.0,3.75,18.57143
+8,selection,20-39,20,7,89,46.25,89,37.5,8.75,1.42857,18.57143
+8,selection,0-39,40,7,86,49.0625,86,39.6875,9.375,3.21429,16.78571
+12,confirmation,0-19,20,9,83,32.08333,83,25.41667,6.66667,-2.72727,16.5
+12,confirmation,20-39,20,9,89,29.58333,89,21.25,8.33333,-0.45455,16.5625
+12,confirmation,0-39,40,9,86,30.83333,86,23.33333,7.5,0.68182,13.75

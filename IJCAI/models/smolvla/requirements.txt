@@ -1,0 +1,7 @@
+torch==2.7.1
+torchvision==0.22.1
+torchcodec==0.3.0
+lerobot[smolvla]==0.4.4
+transformers==4.57.1
+h5py>=3.10,<4
+numpy>=1.26,<2.3

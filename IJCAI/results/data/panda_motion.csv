@@ -1,0 +1,9 @@
+task,steps,starts,initial_solved,successes,nontrivial_starts,nontrivial_successes,arm_contact,both_fingers,lifted_3cm,far_reach_starts,far_reach_successes,far_reach_visited_demo_goal
+PandaReach-v3,0,50,0,5,50,5,,,,45,5,1
+PandaSlide-v3,0,50,0,3,50,3,29,,,,,
+PandaStack-v3,0,50,5,11,45,6,38,31,13,,,
+PandaFlip-v3,0,50,3,3,47,0,29,21,11,,,
+PandaReach-v3,200,50,0,15,50,15,,,,45,11,19
+PandaSlide-v3,200,50,0,3,50,3,25,,,,,
+PandaStack-v3,200,50,5,5,45,0,24,19,10,,,
+PandaFlip-v3,200,50,3,3,47,0,11,3,1,,,

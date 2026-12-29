@@ -1,0 +1,20 @@
+benchmark,model,method,pretrain_tasks,unseen_tasks,pretrain_starts,unseen_starts,offset,demos,steps,pretrain_sr_pct,unseen_sr_pct
+LIBERO,pi0.5,Full SFT,5,8,20,20,0,1,200,0.0,16.875
+LIBERO,pi0.5,Expert + LoRA,5,8,20,20,0,1,200,0.0,13.75
+LIBERO,pi0.5,Shared base + head,5,8,20,20,0,1,200,76.0,52.5
+LIBERO,pi0.5,Bank + base head,5,8,20,20,0,1,200,83.0,53.125
+LIBERO,pi0.5,Bank + routed head,5,8,20,20,0,1,200,83.0,51.875
+LIBERO,SmolVLA,Full SFT,5,8,20,20,20,1,200,0.0,0.0
+LIBERO,SmolVLA,Shared base + head,5,8,20,20,20,1,200,33.0,39.375
+LIBERO,SmolVLA,Bank + base head,5,8,20,20,20,1,200,63.0,40.0
+LIBERO,SmolVLA,Bank + routed head,5,8,20,20,20,1,200,63.0,40.0
+LIBERO,pi0.5,Full SFT,5,12,20,20,0,1,200,14.0,6.25
+LIBERO,pi0.5,Shared base + head,5,12,20,20,0,1,200,76.0,31.25
+LIBERO,pi0.5,Bank + base head,5,12,20,20,0,1,200,83.0,32.0833
+LIBERO,pi0.5,Bank + routed head,5,12,20,20,0,1,200,83.0,32.0833
+LIBERO,pi0.5,Bank + routed head,5,85,20,20,20,1,200,88.0,26.9412
+LIBERO,SmolVLA,Bank + routed head,5,85,20,20,20,1,200,64.0,25.9412
+Meta-World,pi0.5,Bank + routed head,5,6,50,50,0,1,200,100.0,41.3333
+Panda-Gym,pi0.5,Bank + routed head,5,1,50,50,0,1,200,52.4,8.0
+Panda-Gym,pi0.5,Bank + routed head,2,4,50,50,0,1,200,60.0,13.0
+LIBERO to LIBERO-X,pi0.5,Bank + routed head,5,12,20,10,0,1,200,83.0,5.0

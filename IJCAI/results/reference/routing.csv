@@ -1,0 +1,11 @@
+suite,task,starts,author_unique,author_with_ties,author_ties,selected,routed_success,oracle_success
+metaworld,drawer-open-v3,50,0,0,0,35,35,49
+metaworld,drawer-close-v3,50,0,0,0,44,47,50
+metaworld,button-press-v3,50,50,50,0,44,29,33
+metaworld,window-open-v3,50,0,0,0,43,43,50
+metaworld,faucet-open-v3,50,0,0,0,50,50,50
+panda_gym,PandaReach-v3,50,0,4,4,49,35,36
+panda_gym,PandaPush-v3,50,0,0,0,22,12,16
+panda_gym,PandaSlide-v3,50,0,0,0,32,2,4
+panda_gym,PandaPickAndPlace-v3,50,0,0,0,23,2,2
+panda_gym,PandaStack-v3,50,50,50,0,44,5,5

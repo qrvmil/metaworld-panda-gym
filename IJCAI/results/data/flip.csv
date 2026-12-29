@@ -1,0 +1,11 @@
+controller,steps,trials,successes,sr_pct,nontrivial,solved,nontrivial_sr_pct
+fixed,0,50,3,6.0,47,0,0.0
+wrist,0,50,3,6.0,47,0,0.0
+fixed,200,50,4,8.0,47,1,2.128
+wrist,200,50,4,8.0,47,1,2.128
+fixed,500,50,4,8.0,47,1,2.128
+wrist,500,50,4,8.0,47,1,2.128
+fixed,1000,50,4,8.0,47,1,2.128
+wrist,1000,50,3,6.0,47,0,0.0
+fixed,2000,50,3,6.0,47,0,0.0
+wrist,2000,50,3,6.0,47,0,0.0

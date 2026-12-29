@@ -1,0 +1,12 @@
+bank,task,split,demos,tests,goal_minus_object_x_sd_cm,goal_minus_object_y_sd_cm,goal_minus_object_z_sd_cm
+standard,drawer-open-v3,pretrain,50,50,0.0,0.0,0.0
+standard,drawer-close-v3,pretrain,50,50,0.0,0.0,0.0
+standard,button-press-v3,pretrain,50,50,0.0,0.0,0.0
+standard,window-open-v3,pretrain,50,50,0.0,0.0,0.0
+standard,faucet-open-v3,pretrain,50,50,0.0,0.0,0.0
+standard,window-close-v3,unseen,1,50,0.0,0.0,0.0
+standard,faucet-close-v3,unseen,1,50,0.0,0.0,0.0
+standard,button-press-topdown-v3,unseen,1,50,0.0,0.0,0.0
+standard,door-open-v3,unseen,1,50,0.0,0.0,0.0
+standard,push-v3,unseen,1,50,8.62959,3.29732,0.0
+standard,pick-place-v3,unseen,1,50,8.70873,4.12304,8.03355

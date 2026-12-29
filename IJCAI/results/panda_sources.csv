@@ -1,0 +1,9 @@
+task,group,starts,median_split_cm,shared_sr_pct,ema_pretrain_sr_pct,specialist_sr_pct,bank_sr_pct,expanded_sr_pct,collector_sr_pct,diagnostic_bank_80_sr_pct
+PandaPush-v3,all,50,15.8421,70.0,66.0,68.0,62.0,62.0,78.0,64.0
+PandaPush-v3,nontrivial,46,15.8421,67.3913,63.0435,65.2174,58.6957,58.6957,76.087,60.8696
+PandaPush-v3,near,23,15.8421,95.6522,91.3043,91.3043,82.6087,82.6087,95.6522,82.6087
+PandaPush-v3,far,23,15.8421,39.1304,34.7826,39.1304,34.7826,34.7826,56.5217,39.1304
+PandaPickAndPlace-v3,all,50,21.1007,52.0,52.0,52.0,58.0,58.0,76.0,90.0
+PandaPickAndPlace-v3,nontrivial,48,21.1007,50.0,50.0,50.0,56.25,56.25,75.0,89.5833
+PandaPickAndPlace-v3,near,24,21.1007,79.1667,79.1667,75.0,87.5,87.5,95.8333,91.6667
+PandaPickAndPlace-v3,far,24,21.1007,20.8333,20.8333,25.0,25.0,25.0,54.1667,87.5

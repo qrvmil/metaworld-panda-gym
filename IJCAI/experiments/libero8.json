@@ -1,0 +1,7 @@
+{
+  "suite": "libero_90",
+  "pretrain": [46, 50, 51, 78, 81],
+  "unseen": [48, 49, 52, 74, 28, 44, 70, 6],
+  "trials": 20,
+  "resolution": 128
+}

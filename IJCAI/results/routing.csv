@@ -1,0 +1,5 @@
+model,split,tasks,before_sr_pct,after_sr_pct,forced_head_sr_pct,own_head_pct,failures_with_own_head_pct,max_sr_fixing_only_wrong_choices_pct
+pi0.5,pretrain,5,89.0,88.0,,96.0,91.6667,89.0
+pi0.5,unseen,85,3.0,26.9412,28.4118,92.2941,89.533,34.5882
+SmolVLA,pretrain,5,63.0,64.0,,100.0,100.0,64.0
+SmolVLA,unseen,85,0.8235,25.9412,,99.2941,99.0469,26.6471

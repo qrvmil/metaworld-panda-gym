@@ -1,0 +1,5 @@
+task,view,starts,visible_object,visible_goal,median_object_pixels,median_goal_pixels
+push-v3,overview,50,50,50,28.0,16.0
+push-v3,wrist,50,50,50,485.5,405.0
+pick-place-v3,overview,50,50,50,28.0,17.0
+pick-place-v3,wrist,50,50,6,504.0,0.0

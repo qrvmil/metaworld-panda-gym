@@ -1,0 +1,366 @@
+model,unseen_tasks,method,split,task,offset,successes,starts
+pi0.5,8,Full SFT,pretrain,46,0,0,20
+pi0.5,8,Full SFT,pretrain,50,0,0,20
+pi0.5,8,Full SFT,pretrain,51,0,0,20
+pi0.5,8,Full SFT,pretrain,78,0,0,20
+pi0.5,8,Full SFT,pretrain,81,0,0,20
+pi0.5,8,Full SFT,unseen,48,0,0,20
+pi0.5,8,Full SFT,unseen,49,0,0,20
+pi0.5,8,Full SFT,unseen,52,0,0,20
+pi0.5,8,Full SFT,unseen,74,0,0,20
+pi0.5,8,Full SFT,unseen,28,0,19,20
+pi0.5,8,Full SFT,unseen,44,0,0,20
+pi0.5,8,Full SFT,unseen,70,0,0,20
+pi0.5,8,Full SFT,unseen,6,0,8,20
+pi0.5,8,Expert + LoRA,pretrain,46,0,0,20
+pi0.5,8,Expert + LoRA,pretrain,50,0,0,20
+pi0.5,8,Expert + LoRA,pretrain,51,0,0,20
+pi0.5,8,Expert + LoRA,pretrain,78,0,0,20
+pi0.5,8,Expert + LoRA,pretrain,81,0,0,20
+pi0.5,8,Expert + LoRA,unseen,48,0,0,20
+pi0.5,8,Expert + LoRA,unseen,49,0,0,20
+pi0.5,8,Expert + LoRA,unseen,52,0,0,20
+pi0.5,8,Expert + LoRA,unseen,74,0,0,20
+pi0.5,8,Expert + LoRA,unseen,28,0,11,20
+pi0.5,8,Expert + LoRA,unseen,44,0,0,20
+pi0.5,8,Expert + LoRA,unseen,70,0,0,20
+pi0.5,8,Expert + LoRA,unseen,6,0,11,20
+pi0.5,8,Shared base + head,pretrain,46,0,17,20
+pi0.5,8,Shared base + head,pretrain,50,0,18,20
+pi0.5,8,Shared base + head,pretrain,51,0,15,20
+pi0.5,8,Shared base + head,pretrain,78,0,13,20
+pi0.5,8,Shared base + head,pretrain,81,0,13,20
+pi0.5,8,Shared base + head,unseen,48,0,17,20
+pi0.5,8,Shared base + head,unseen,49,0,13,20
+pi0.5,8,Shared base + head,unseen,52,0,7,20
+pi0.5,8,Shared base + head,unseen,74,0,3,20
+pi0.5,8,Shared base + head,unseen,28,0,20,20
+pi0.5,8,Shared base + head,unseen,44,0,20,20
+pi0.5,8,Shared base + head,unseen,70,0,0,20
+pi0.5,8,Shared base + head,unseen,6,0,4,20
+pi0.5,8,Bank + base head,pretrain,46,0,18,20
+pi0.5,8,Bank + base head,pretrain,50,0,17,20
+pi0.5,8,Bank + base head,pretrain,51,0,17,20
+pi0.5,8,Bank + base head,pretrain,78,0,15,20
+pi0.5,8,Bank + base head,pretrain,81,0,16,20
+pi0.5,8,Bank + base head,unseen,48,0,18,20
+pi0.5,8,Bank + base head,unseen,49,0,9,20
+pi0.5,8,Bank + base head,unseen,52,0,8,20
+pi0.5,8,Bank + base head,unseen,74,0,6,20
+pi0.5,8,Bank + base head,unseen,28,0,20,20
+pi0.5,8,Bank + base head,unseen,44,0,20,20
+pi0.5,8,Bank + base head,unseen,70,0,0,20
+pi0.5,8,Bank + base head,unseen,6,0,4,20
+pi0.5,8,Bank + routed head,pretrain,46,0,18,20
+pi0.5,8,Bank + routed head,pretrain,50,0,17,20
+pi0.5,8,Bank + routed head,pretrain,51,0,17,20
+pi0.5,8,Bank + routed head,pretrain,78,0,15,20
+pi0.5,8,Bank + routed head,pretrain,81,0,16,20
+pi0.5,8,Bank + routed head,unseen,48,0,18,20
+pi0.5,8,Bank + routed head,unseen,49,0,8,20
+pi0.5,8,Bank + routed head,unseen,52,0,6,20
+pi0.5,8,Bank + routed head,unseen,74,0,8,20
+pi0.5,8,Bank + routed head,unseen,28,0,20,20
+pi0.5,8,Bank + routed head,unseen,44,0,20,20
+pi0.5,8,Bank + routed head,unseen,70,0,0,20
+pi0.5,8,Bank + routed head,unseen,6,0,3,20
+SmolVLA,8,Full SFT,pretrain,46,20,0,20
+SmolVLA,8,Full SFT,pretrain,50,20,0,20
+SmolVLA,8,Full SFT,pretrain,51,20,0,20
+SmolVLA,8,Full SFT,pretrain,78,20,0,20
+SmolVLA,8,Full SFT,pretrain,81,20,0,20
+SmolVLA,8,Full SFT,unseen,48,20,0,20
+SmolVLA,8,Full SFT,unseen,49,20,0,20
+SmolVLA,8,Full SFT,unseen,52,20,0,20
+SmolVLA,8,Full SFT,unseen,74,20,0,20
+SmolVLA,8,Full SFT,unseen,28,20,0,20
+SmolVLA,8,Full SFT,unseen,44,20,0,20
+SmolVLA,8,Full SFT,unseen,70,20,0,20
+SmolVLA,8,Full SFT,unseen,6,20,0,20
+SmolVLA,8,Shared base + head,pretrain,46,20,4,20
+SmolVLA,8,Shared base + head,pretrain,50,20,4,20
+SmolVLA,8,Shared base + head,pretrain,51,20,5,20
+SmolVLA,8,Shared base + head,pretrain,78,20,14,20
+SmolVLA,8,Shared base + head,pretrain,81,20,6,20
+SmolVLA,8,Shared base + head,unseen,48,20,7,20
+SmolVLA,8,Shared base + head,unseen,49,20,1,20
+SmolVLA,8,Shared base + head,unseen,52,20,7,20
+SmolVLA,8,Shared base + head,unseen,74,20,12,20
+SmolVLA,8,Shared base + head,unseen,28,20,20,20
+SmolVLA,8,Shared base + head,unseen,44,20,6,20
+SmolVLA,8,Shared base + head,unseen,70,20,10,20
+SmolVLA,8,Shared base + head,unseen,6,20,0,20
+SmolVLA,8,Bank + base head,pretrain,46,20,9,20
+SmolVLA,8,Bank + base head,pretrain,50,20,14,20
+SmolVLA,8,Bank + base head,pretrain,51,20,10,20
+SmolVLA,8,Bank + base head,pretrain,78,20,18,20
+SmolVLA,8,Bank + base head,pretrain,81,20,12,20
+SmolVLA,8,Bank + base head,unseen,48,20,5,20
+SmolVLA,8,Bank + base head,unseen,49,20,0,20
+SmolVLA,8,Bank + base head,unseen,52,20,10,20
+SmolVLA,8,Bank + base head,unseen,74,20,15,20
+SmolVLA,8,Bank + base head,unseen,28,20,20,20
+SmolVLA,8,Bank + base head,unseen,44,20,3,20
+SmolVLA,8,Bank + base head,unseen,70,20,11,20
+SmolVLA,8,Bank + base head,unseen,6,20,0,20
+SmolVLA,8,Bank + routed head,pretrain,46,20,9,20
+SmolVLA,8,Bank + routed head,pretrain,50,20,14,20
+SmolVLA,8,Bank + routed head,pretrain,51,20,10,20
+SmolVLA,8,Bank + routed head,pretrain,78,20,18,20
+SmolVLA,8,Bank + routed head,pretrain,81,20,12,20
+SmolVLA,8,Bank + routed head,unseen,48,20,6,20
+SmolVLA,8,Bank + routed head,unseen,49,20,1,20
+SmolVLA,8,Bank + routed head,unseen,52,20,9,20
+SmolVLA,8,Bank + routed head,unseen,74,20,14,20
+SmolVLA,8,Bank + routed head,unseen,28,20,20,20
+SmolVLA,8,Bank + routed head,unseen,44,20,3,20
+SmolVLA,8,Bank + routed head,unseen,70,20,11,20
+SmolVLA,8,Bank + routed head,unseen,6,20,0,20
+pi0.5,12,Full SFT,pretrain,46,0,4,20
+pi0.5,12,Full SFT,pretrain,50,0,2,20
+pi0.5,12,Full SFT,pretrain,51,0,3,20
+pi0.5,12,Full SFT,pretrain,78,0,1,20
+pi0.5,12,Full SFT,pretrain,81,0,4,20
+pi0.5,12,Full SFT,unseen,75,0,0,20
+pi0.5,12,Full SFT,unseen,84,0,3,20
+pi0.5,12,Full SFT,unseen,71,0,0,20
+pi0.5,12,Full SFT,unseen,26,0,0,20
+pi0.5,12,Full SFT,unseen,20,0,0,20
+pi0.5,12,Full SFT,unseen,3,0,0,20
+pi0.5,12,Full SFT,unseen,25,0,3,20
+pi0.5,12,Full SFT,unseen,18,0,0,20
+pi0.5,12,Full SFT,unseen,86,0,0,20
+pi0.5,12,Full SFT,unseen,29,0,6,20
+pi0.5,12,Full SFT,unseen,30,0,0,20
+pi0.5,12,Full SFT,unseen,80,0,3,20
+pi0.5,12,Shared base + head,pretrain,46,0,17,20
+pi0.5,12,Shared base + head,pretrain,50,0,18,20
+pi0.5,12,Shared base + head,pretrain,51,0,15,20
+pi0.5,12,Shared base + head,pretrain,78,0,13,20
+pi0.5,12,Shared base + head,pretrain,81,0,13,20
+pi0.5,12,Shared base + head,unseen,75,0,0,20
+pi0.5,12,Shared base + head,unseen,84,0,11,20
+pi0.5,12,Shared base + head,unseen,71,0,0,20
+pi0.5,12,Shared base + head,unseen,26,0,3,20
+pi0.5,12,Shared base + head,unseen,20,0,20,20
+pi0.5,12,Shared base + head,unseen,3,0,4,20
+pi0.5,12,Shared base + head,unseen,25,0,11,20
+pi0.5,12,Shared base + head,unseen,18,0,3,20
+pi0.5,12,Shared base + head,unseen,86,0,8,20
+pi0.5,12,Shared base + head,unseen,29,0,13,20
+pi0.5,12,Shared base + head,unseen,30,0,2,20
+pi0.5,12,Shared base + head,unseen,80,0,0,20
+pi0.5,12,Bank + base head,pretrain,46,0,18,20
+pi0.5,12,Bank + base head,pretrain,50,0,17,20
+pi0.5,12,Bank + base head,pretrain,51,0,17,20
+pi0.5,12,Bank + base head,pretrain,78,0,15,20
+pi0.5,12,Bank + base head,pretrain,81,0,16,20
+pi0.5,12,Bank + base head,unseen,75,0,0,20
+pi0.5,12,Bank + base head,unseen,84,0,14,20
+pi0.5,12,Bank + base head,unseen,71,0,0,20
+pi0.5,12,Bank + base head,unseen,26,0,2,20
+pi0.5,12,Bank + base head,unseen,20,0,20,20
+pi0.5,12,Bank + base head,unseen,3,0,1,20
+pi0.5,12,Bank + base head,unseen,25,0,11,20
+pi0.5,12,Bank + base head,unseen,18,0,2,20
+pi0.5,12,Bank + base head,unseen,86,0,8,20
+pi0.5,12,Bank + base head,unseen,29,0,16,20
+pi0.5,12,Bank + base head,unseen,30,0,0,20
+pi0.5,12,Bank + base head,unseen,80,0,3,20
+pi0.5,12,Bank + routed head,pretrain,46,0,18,20
+pi0.5,12,Bank + routed head,pretrain,50,0,17,20
+pi0.5,12,Bank + routed head,pretrain,51,0,17,20
+pi0.5,12,Bank + routed head,pretrain,78,0,15,20
+pi0.5,12,Bank + routed head,pretrain,81,0,16,20
+pi0.5,12,Bank + routed head,unseen,75,0,0,20
+pi0.5,12,Bank + routed head,unseen,84,0,15,20
+pi0.5,12,Bank + routed head,unseen,71,0,0,20
+pi0.5,12,Bank + routed head,unseen,26,0,4,20
+pi0.5,12,Bank + routed head,unseen,20,0,19,20
+pi0.5,12,Bank + routed head,unseen,3,0,1,20
+pi0.5,12,Bank + routed head,unseen,25,0,10,20
+pi0.5,12,Bank + routed head,unseen,18,0,3,20
+pi0.5,12,Bank + routed head,unseen,86,0,9,20
+pi0.5,12,Bank + routed head,unseen,29,0,13,20
+pi0.5,12,Bank + routed head,unseen,30,0,3,20
+pi0.5,12,Bank + routed head,unseen,80,0,0,20
+pi0.5,85,Bank + routed head,pretrain,46,20,19,20
+pi0.5,85,Bank + routed head,pretrain,50,20,20,20
+pi0.5,85,Bank + routed head,pretrain,51,20,13,20
+pi0.5,85,Bank + routed head,pretrain,78,20,19,20
+pi0.5,85,Bank + routed head,pretrain,81,20,17,20
+pi0.5,85,Bank + routed head,unseen,48,20,15,20
+pi0.5,85,Bank + routed head,unseen,49,20,9,20
+pi0.5,85,Bank + routed head,unseen,52,20,7,20
+pi0.5,85,Bank + routed head,unseen,74,20,5,20
+pi0.5,85,Bank + routed head,unseen,28,20,17,20
+pi0.5,85,Bank + routed head,unseen,44,20,20,20
+pi0.5,85,Bank + routed head,unseen,70,20,1,20
+pi0.5,85,Bank + routed head,unseen,6,20,7,20
+pi0.5,85,Bank + routed head,unseen,75,20,0,20
+pi0.5,85,Bank + routed head,unseen,84,20,7,20
+pi0.5,85,Bank + routed head,unseen,71,20,0,20
+pi0.5,85,Bank + routed head,unseen,26,20,3,20
+pi0.5,85,Bank + routed head,unseen,20,20,20,20
+pi0.5,85,Bank + routed head,unseen,3,20,2,20
+pi0.5,85,Bank + routed head,unseen,25,20,4,20
+pi0.5,85,Bank + routed head,unseen,18,20,6,20
+pi0.5,85,Bank + routed head,unseen,86,20,7,20
+pi0.5,85,Bank + routed head,unseen,29,20,18,20
+pi0.5,85,Bank + routed head,unseen,30,20,0,20
+pi0.5,85,Bank + routed head,unseen,80,20,1,20
+pi0.5,85,Bank + routed head,unseen,79,20,2,20
+pi0.5,85,Bank + routed head,unseen,2,20,0,20
+pi0.5,85,Bank + routed head,unseen,34,20,13,20
+pi0.5,85,Bank + routed head,unseen,16,20,1,20
+pi0.5,85,Bank + routed head,unseen,17,20,1,20
+pi0.5,85,Bank + routed head,unseen,32,20,0,20
+pi0.5,85,Bank + routed head,unseen,24,20,9,20
+pi0.5,85,Bank + routed head,unseen,73,20,2,20
+pi0.5,85,Bank + routed head,unseen,66,20,5,20
+pi0.5,85,Bank + routed head,unseen,89,20,0,20
+pi0.5,85,Bank + routed head,unseen,31,20,4,20
+pi0.5,85,Bank + routed head,unseen,69,20,0,20
+pi0.5,85,Bank + routed head,unseen,14,20,0,20
+pi0.5,85,Bank + routed head,unseen,1,20,0,20
+pi0.5,85,Bank + routed head,unseen,22,20,10,20
+pi0.5,85,Bank + routed head,unseen,23,20,0,20
+pi0.5,85,Bank + routed head,unseen,67,20,12,20
+pi0.5,85,Bank + routed head,unseen,45,20,0,20
+pi0.5,85,Bank + routed head,unseen,43,20,19,20
+pi0.5,85,Bank + routed head,unseen,58,20,14,20
+pi0.5,85,Bank + routed head,unseen,47,20,9,20
+pi0.5,85,Bank + routed head,unseen,54,20,4,20
+pi0.5,85,Bank + routed head,unseen,72,20,0,20
+pi0.5,85,Bank + routed head,unseen,41,20,2,20
+pi0.5,85,Bank + routed head,unseen,19,20,3,20
+pi0.5,85,Bank + routed head,unseen,63,20,0,20
+pi0.5,85,Bank + routed head,unseen,83,20,0,20
+pi0.5,85,Bank + routed head,unseen,88,20,12,20
+pi0.5,85,Bank + routed head,unseen,8,20,0,20
+pi0.5,85,Bank + routed head,unseen,39,20,16,20
+pi0.5,85,Bank + routed head,unseen,9,20,9,20
+pi0.5,85,Bank + routed head,unseen,53,20,5,20
+pi0.5,85,Bank + routed head,unseen,55,20,19,20
+pi0.5,85,Bank + routed head,unseen,56,20,14,20
+pi0.5,85,Bank + routed head,unseen,35,20,5,20
+pi0.5,85,Bank + routed head,unseen,36,20,0,20
+pi0.5,85,Bank + routed head,unseen,12,20,0,20
+pi0.5,85,Bank + routed head,unseen,62,20,4,20
+pi0.5,85,Bank + routed head,unseen,33,20,0,20
+pi0.5,85,Bank + routed head,unseen,85,20,1,20
+pi0.5,85,Bank + routed head,unseen,11,20,8,20
+pi0.5,85,Bank + routed head,unseen,37,20,2,20
+pi0.5,85,Bank + routed head,unseen,4,20,0,20
+pi0.5,85,Bank + routed head,unseen,59,20,0,20
+pi0.5,85,Bank + routed head,unseen,7,20,2,20
+pi0.5,85,Bank + routed head,unseen,38,20,0,20
+pi0.5,85,Bank + routed head,unseen,42,20,11,20
+pi0.5,85,Bank + routed head,unseen,76,20,10,20
+pi0.5,85,Bank + routed head,unseen,82,20,1,20
+pi0.5,85,Bank + routed head,unseen,87,20,0,20
+pi0.5,85,Bank + routed head,unseen,0,20,18,20
+pi0.5,85,Bank + routed head,unseen,65,20,6,20
+pi0.5,85,Bank + routed head,unseen,61,20,13,20
+pi0.5,85,Bank + routed head,unseen,68,20,2,20
+pi0.5,85,Bank + routed head,unseen,5,20,0,20
+pi0.5,85,Bank + routed head,unseen,57,20,7,20
+pi0.5,85,Bank + routed head,unseen,13,20,4,20
+pi0.5,85,Bank + routed head,unseen,27,20,0,20
+pi0.5,85,Bank + routed head,unseen,10,20,2,20
+pi0.5,85,Bank + routed head,unseen,60,20,17,20
+pi0.5,85,Bank + routed head,unseen,77,20,7,20
+pi0.5,85,Bank + routed head,unseen,40,20,4,20
+pi0.5,85,Bank + routed head,unseen,64,20,0,20
+pi0.5,85,Bank + routed head,unseen,15,20,0,20
+pi0.5,85,Bank + routed head,unseen,21,20,0,20
+SmolVLA,85,Bank + routed head,pretrain,46,20,10,20
+SmolVLA,85,Bank + routed head,pretrain,50,20,14,20
+SmolVLA,85,Bank + routed head,pretrain,51,20,10,20
+SmolVLA,85,Bank + routed head,pretrain,78,20,18,20
+SmolVLA,85,Bank + routed head,pretrain,81,20,12,20
+SmolVLA,85,Bank + routed head,unseen,48,20,5,20
+SmolVLA,85,Bank + routed head,unseen,49,20,0,20
+SmolVLA,85,Bank + routed head,unseen,52,20,10,20
+SmolVLA,85,Bank + routed head,unseen,74,20,14,20
+SmolVLA,85,Bank + routed head,unseen,28,20,20,20
+SmolVLA,85,Bank + routed head,unseen,44,20,5,20
+SmolVLA,85,Bank + routed head,unseen,70,20,9,20
+SmolVLA,85,Bank + routed head,unseen,6,20,0,20
+SmolVLA,85,Bank + routed head,unseen,75,20,0,20
+SmolVLA,85,Bank + routed head,unseen,84,20,9,20
+SmolVLA,85,Bank + routed head,unseen,71,20,0,20
+SmolVLA,85,Bank + routed head,unseen,26,20,1,20
+SmolVLA,85,Bank + routed head,unseen,20,20,20,20
+SmolVLA,85,Bank + routed head,unseen,3,20,0,20
+SmolVLA,85,Bank + routed head,unseen,25,20,5,20
+SmolVLA,85,Bank + routed head,unseen,18,20,5,20
+SmolVLA,85,Bank + routed head,unseen,86,20,15,20
+SmolVLA,85,Bank + routed head,unseen,29,20,1,20
+SmolVLA,85,Bank + routed head,unseen,30,20,0,20
+SmolVLA,85,Bank + routed head,unseen,80,20,2,20
+SmolVLA,85,Bank + routed head,unseen,79,20,3,20
+SmolVLA,85,Bank + routed head,unseen,2,20,17,20
+SmolVLA,85,Bank + routed head,unseen,34,20,5,20
+SmolVLA,85,Bank + routed head,unseen,16,20,1,20
+SmolVLA,85,Bank + routed head,unseen,17,20,1,20
+SmolVLA,85,Bank + routed head,unseen,32,20,0,20
+SmolVLA,85,Bank + routed head,unseen,24,20,1,20
+SmolVLA,85,Bank + routed head,unseen,73,20,8,20
+SmolVLA,85,Bank + routed head,unseen,66,20,0,20
+SmolVLA,85,Bank + routed head,unseen,89,20,4,20
+SmolVLA,85,Bank + routed head,unseen,31,20,14,20
+SmolVLA,85,Bank + routed head,unseen,69,20,8,20
+SmolVLA,85,Bank + routed head,unseen,14,20,10,20
+SmolVLA,85,Bank + routed head,unseen,1,20,0,20
+SmolVLA,85,Bank + routed head,unseen,22,20,11,20
+SmolVLA,85,Bank + routed head,unseen,23,20,0,20
+SmolVLA,85,Bank + routed head,unseen,67,20,1,20
+SmolVLA,85,Bank + routed head,unseen,45,20,0,20
+SmolVLA,85,Bank + routed head,unseen,43,20,15,20
+SmolVLA,85,Bank + routed head,unseen,58,20,0,20
+SmolVLA,85,Bank + routed head,unseen,47,20,10,20
+SmolVLA,85,Bank + routed head,unseen,54,20,7,20
+SmolVLA,85,Bank + routed head,unseen,72,20,0,20
+SmolVLA,85,Bank + routed head,unseen,41,20,0,20
+SmolVLA,85,Bank + routed head,unseen,19,20,7,20
+SmolVLA,85,Bank + routed head,unseen,63,20,0,20
+SmolVLA,85,Bank + routed head,unseen,83,20,6,20
+SmolVLA,85,Bank + routed head,unseen,88,20,9,20
+SmolVLA,85,Bank + routed head,unseen,8,20,0,20
+SmolVLA,85,Bank + routed head,unseen,39,20,5,20
+SmolVLA,85,Bank + routed head,unseen,9,20,5,20
+SmolVLA,85,Bank + routed head,unseen,53,20,0,20
+SmolVLA,85,Bank + routed head,unseen,55,20,10,20
+SmolVLA,85,Bank + routed head,unseen,56,20,6,20
+SmolVLA,85,Bank + routed head,unseen,35,20,10,20
+SmolVLA,85,Bank + routed head,unseen,36,20,4,20
+SmolVLA,85,Bank + routed head,unseen,12,20,10,20
+SmolVLA,85,Bank + routed head,unseen,62,20,2,20
+SmolVLA,85,Bank + routed head,unseen,33,20,1,20
+SmolVLA,85,Bank + routed head,unseen,85,20,0,20
+SmolVLA,85,Bank + routed head,unseen,11,20,6,20
+SmolVLA,85,Bank + routed head,unseen,37,20,10,20
+SmolVLA,85,Bank + routed head,unseen,4,20,0,20
+SmolVLA,85,Bank + routed head,unseen,59,20,4,20
+SmolVLA,85,Bank + routed head,unseen,7,20,0,20
+SmolVLA,85,Bank + routed head,unseen,38,20,0,20
+SmolVLA,85,Bank + routed head,unseen,42,20,18,20
+SmolVLA,85,Bank + routed head,unseen,76,20,12,20
+SmolVLA,85,Bank + routed head,unseen,82,20,6,20
+SmolVLA,85,Bank + routed head,unseen,87,20,0,20
+SmolVLA,85,Bank + routed head,unseen,0,20,20,20
+SmolVLA,85,Bank + routed head,unseen,65,20,0,20
+SmolVLA,85,Bank + routed head,unseen,61,20,12,20
+SmolVLA,85,Bank + routed head,unseen,68,20,3,20
+SmolVLA,85,Bank + routed head,unseen,5,20,1,20
+SmolVLA,85,Bank + routed head,unseen,57,20,0,20
+SmolVLA,85,Bank + routed head,unseen,13,20,6,20
+SmolVLA,85,Bank + routed head,unseen,27,20,0,20
+SmolVLA,85,Bank + routed head,unseen,10,20,0,20
+SmolVLA,85,Bank + routed head,unseen,60,20,16,20
+SmolVLA,85,Bank + routed head,unseen,77,20,7,20
+SmolVLA,85,Bank + routed head,unseen,40,20,0,20
+SmolVLA,85,Bank + routed head,unseen,64,20,0,20
+SmolVLA,85,Bank + routed head,unseen,15,20,8,20
+SmolVLA,85,Bank + routed head,unseen,21,20,0,20

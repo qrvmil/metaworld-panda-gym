@@ -1,0 +1,58 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{LIBERO success (\%) after one demonstration and 200 updates per new task. Pretrain covers five tasks. Full SFT updates one policy sequentially. Base + head starts from the same policy. The bank starts from five specialists. The 85-task panel includes the smaller panels. We use starts 0--19 for $\pi_{0.5}$ on 8 and 12 new tasks and 20--39 elsewhere.}
+\label{tab:libero}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlrr@{}}
+\hline
+Model & New & Method & Pretrain & Unseen \\
+\hline
+$\pi_{0.5}$ & 8 & Full SFT & 0.0 & 16.9 \\
+$\pi_{0.5}$ & 8 & Base + head & 76.0 & 52.5 \\
+$\pi_{0.5}$ & 8 & Bank + head & 83.0 & 51.9 \\
+SmolVLA & 8 & Full SFT & 0.0 & 0.0 \\
+SmolVLA & 8 & Base + head & 33.0 & 39.4 \\
+SmolVLA & 8 & Bank + head & 63.0 & 40.0 \\
+$\pi_{0.5}$ & 12 & Full SFT & 14.0 & 6.3 \\
+$\pi_{0.5}$ & 12 & Base + head & 76.0 & 31.3 \\
+$\pi_{0.5}$ & 12 & Bank + head & 83.0 & 32.1 \\
+$\pi_{0.5}$ & 85 & Bank + head & 88.0 & 26.9 \\
+SmolVLA & 85 & Bank + head & 64.0 & 25.9 \\
+\hline
+\end{tabular*}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Adaptation cost on one A100 across 20 LIBERO tasks. Time is the mean per task for 200 updates. Peak memory is the maximum across tasks. Bank construction is excluded.}
+\label{tab:cost}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\hline
+Method & Seconds & Peak GiB \\
+\hline
+Full SFT & 142.78 & 63.35 \\
+Bank + head & 7.24 & 8.14 \\
+\hline
+\end{tabular*}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Transfer across simulators. Each benchmark uses its own source bank. The split gives pretrain and unseen task counts. These runs use the native fixed wrist. Step 0 uses only source heads. Step 200 adds one head per new task. Success (\%) includes all 50 held-out starts per task.}
+\label{tab:transfer}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\hline
+Benchmark & Split & Steps & Pretrain & Unseen \\
+\hline
+Meta-World & 5+6 & 0 & 100.0 & 0.0 \\
+Meta-World & 5+6 & 200 & 100.0 & 41.3 \\
+Panda-Gym & 5+1 & 0 & 52.4 & 6.0 \\
+Panda-Gym & 5+1 & 200 & 52.4 & 8.0 \\
+Panda-Gym & 2+4 & 0 & 60.0 & 11.0 \\
+Panda-Gym & 2+4 & 200 & 60.0 & 13.0 \\
+\hline
+\end{tabular*}
+\end{table}

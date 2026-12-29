@@ -1,0 +1,11 @@
+task,split,steps,starts,matched_prefixes,standard_actions,diagnostic_actions,standard_sr_pct,diagnostic_sr_pct,late_successes
+PandaPush-v3,pretrain,0,50,50,50,80,62,64,1
+PandaPickAndPlace-v3,pretrain,0,50,50,50,80,58,90,16
+PandaReach-v3,unseen,200,50,50,50,80,30,30,0
+PandaSlide-v3,unseen,200,50,50,50,80,6,8,1
+PandaStack-v3,unseen,200,50,50,100,160,10,10,0
+PandaFlip-v3,unseen,200,50,50,50,80,6,6,0
+PandaReach-v3,unseen,0,50,50,50,80,10,10,0
+PandaSlide-v3,unseen,0,50,50,50,80,6,12,3
+PandaStack-v3,unseen,0,50,50,100,160,22,22,0
+PandaFlip-v3,unseen,0,50,50,50,80,6,8,1

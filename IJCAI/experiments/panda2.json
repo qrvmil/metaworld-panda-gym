@@ -1,0 +1,7 @@
+{
+  "suite": "panda_gym",
+  "pretrain": [1, 3],
+  "unseen": [0, 2, 4, 5],
+  "trials": 50,
+  "resolution": 256
+}

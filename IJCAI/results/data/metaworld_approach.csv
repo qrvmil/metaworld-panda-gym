@@ -1,0 +1,9 @@
+bank,task,split,steps,starts,successes,correct_routes,moved_1cm,reached_height,object_moved_by_entry,hand_dx_per_10cm,median_xy_error_cm,far_x_starts,far_x_successes,far_x_reached,far_x_closer_to_demo
+standard,push-v3,unseen,200,50,0,50,15,50,0,1.6295,6.5676,25,0,25,25
+standard,pick-place-v3,unseen,200,50,0,50,21,50,0,0.4834,7.2478,26,0,26,26
+standard,push-v3,unseen,500,50,1,50,16,50,0,1.2844,5.9176,25,0,25,25
+standard,pick-place-v3,unseen,500,50,1,50,25,50,0,0.7876,6.6849,26,0,26,26
+standard,push-v3,unseen,1000,50,1,50,12,50,0,0.9531,6.8629,25,0,25,25
+standard,pick-place-v3,unseen,1000,50,3,50,23,50,0,0.9812,6.4159,26,0,26,26
+standard,push-v3,unseen,2000,50,0,50,10,50,0,0.9106,6.3245,25,0,25,25
+standard,pick-place-v3,unseen,2000,50,2,50,23,50,0,0.806,6.4625,26,0,26,26

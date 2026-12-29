@@ -1,0 +1,7 @@
+{
+  "suite": "metaworld",
+  "pretrain": [100, 101, 102, 103, 104],
+  "unseen": [105, 106, 107, 108, 109, 110],
+  "trials": 50,
+  "resolution": 256
+}

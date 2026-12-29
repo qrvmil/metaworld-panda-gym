@@ -1,0 +1,75 @@
+{
+  "protocol": "qrvmil-pi05-44cada88-v2",
+  "status": "fixed",
+  "reference": "44cada88addbee32bf7f7d1a1d17b063862aa5c9",
+  "training_reference": "aac92402a0ace78c595fa8b53dfd37655756b83e",
+  "source_demos": 50,
+  "unseen_demos": 1,
+  "eval_starts": 50,
+  "resolution": 256,
+  "flow_steps": 10,
+  "replan": 5,
+  "eval_noise_seed": 7,
+  "sha256": {
+    "collect.py": "4a69ea9217e2d715c77b6aa68b5759654ce9ffd7bb5df6d8be6080c64f425f2f",
+    "sims.py": "086f8cfdf45cf6d1b532420296df4b3075c4be4bb79b1492865683e7a498a97f",
+    "requirements.txt": "1cb527f94f78a08845461ed1576b2ad4cbf9ca2571a1525cec6f44b3583f6488",
+    "configs/metaworld.json": "2ca0b90a1e6575320acc6aa01c50039f96d392e92bb7961e48083fadc7be6c83",
+    "configs/panda_gym.json": "991d17c647215fba8ed85163887db67c9c3f0944ab3d86476466dbcea5581b32",
+    "unseen_assets/colored_cube.png": "6d7a1dc3691f7a42b1b227b68f3d59dc66381f691e62e51fb296602135ba340b"
+  },
+  "metaworld": {
+    "first_image": "forward_on_copy",
+    "renderer": "egl_llvmpipe",
+    "sources": [
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "unseen": [
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "names": [
+      "drawer-open-v3",
+      "drawer-close-v3",
+      "button-press-v3",
+      "window-open-v3",
+      "faucet-open-v3",
+      "window-close-v3",
+      "faucet-close-v3",
+      "button-press-topdown-v3",
+      "door-open-v3",
+      "push-v3",
+      "pick-place-v3"
+    ]
+  },
+  "panda_gym": {
+    "first_image": "native",
+    "renderer": "tiny",
+    "sources": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "unseen": [
+      5
+    ],
+    "names": [
+      "PandaReach-v3",
+      "PandaPush-v3",
+      "PandaSlide-v3",
+      "PandaPickAndPlace-v3",
+      "PandaStack-v3",
+      "PandaFlip-v3"
+    ]
+  }
+}

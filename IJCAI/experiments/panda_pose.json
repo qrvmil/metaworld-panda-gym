@@ -1,0 +1,9 @@
+{
+  "suite": "panda_gym",
+  "pretrain": [1, 3, 5],
+  "unseen": [0, 2, 4],
+  "trials": 50,
+  "resolution": 256,
+  "wrist_pretrain": true,
+  "pose_all": true
+}

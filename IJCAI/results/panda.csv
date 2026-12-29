@@ -1,0 +1,30 @@
+pretrain_tasks,unseen_tasks,controller,demos,steps,method,pretrain_sr_pct,unseen_sr_pct,unseen_nontrivial_sr_pct
+5,1,fixed,0,0,Source bank,52.4,6.0,0.0
+5,1,fixed,1,200,Bank + routed head,52.4,8.0,2.1277
+5,1,fixed,1,200,Bank + base head,52.4,8.0,2.1277
+5,1,fixed,1,500,Bank + routed head,52.4,8.0,2.1277
+5,1,fixed,1,500,Bank + base head,52.4,12.0,6.383
+5,1,fixed,1,1000,Bank + routed head,52.4,8.0,2.1277
+5,1,fixed,1,1000,Bank + base head,52.4,6.0,0.0
+5,1,fixed,1,2000,Bank + routed head,52.4,6.0,0.0
+5,1,fixed,1,2000,Bank + base head,52.4,8.0,2.1277
+5,1,fixed,10,200,Bank + routed head,52.4,12.0,
+2,4,fixed,0,0,Source bank,60.0,11.0,7.3333
+2,4,fixed,1,200,Bank + routed head,60.0,13.0,9.0
+2,4,fixed,1,200,Bank + base head,60.0,13.5,9.5556
+2,4,fixed,1,500,Bank + routed head,60.0,8.0,4.0875
+2,4,fixed,1,500,Bank + base head,60.0,8.5,4.643
+2,4,fixed,1,1000,Bank + routed head,60.0,7.0,3.0556
+2,4,fixed,1,1000,Bank + base head,60.0,8.5,4.643
+2,4,fixed,1,2000,Bank + routed head,60.0,7.0,3.0556
+2,4,fixed,1,2000,Bank + base head,60.0,6.5,2.5556
+2,4,wrist_flip,0,0,Source bank,59.0,11.5,7.8652
+2,4,wrist_flip,1,200,Bank + routed head,59.0,14.5,10.6194
+2,4,wrist_flip,1,500,Bank + routed head,59.0,7.0,3.0556
+2,4,wrist_flip,1,1000,Bank + routed head,59.0,8.5,4.643
+2,4,wrist_flip,1,2000,Bank + routed head,59.0,7.5,3.5556
+3,3,wrist_flip,0,0,Source bank,50.6667,13.3333,10.5185
+3,3,wrist_flip,1,200,Bank + routed head,50.6667,12.0,9.037
+3,3,wrist_flip,1,500,Bank + routed head,50.6667,8.0,4.8148
+3,3,wrist_flip,1,1000,Bank + routed head,50.6667,7.3333,4.1481
+3,3,wrist_flip,1,2000,Bank + routed head,50.6667,8.0,4.7407
