@@ -17,6 +17,7 @@ from models.smolvla.graph import Inference
 from models.smolvla.policy import PROTOCOL, texts, vision
 from models.smolvla.train import DATA, publish
 from models.smolvla.worker import Pool
+from report import libero_starts
 
 SEED = 7
 REPLAN = 5
@@ -231,7 +232,7 @@ def run_panel(folder, config, builder):
     rows = [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
     plan = []
     for t in config["tasks"]:
-        ids = read(DATA / f"libero_90-{t}/meta.json")["starts"][OFFSET : OFFSET + N]
+        ids = libero_starts(DATA, t, OFFSET, N)
         need(len(ids) == len(set(ids)) == N and N % WORKERS == 0, "Invalid split")
         for mode in modes:
             plan.extend((t, mode, ids[i : i + WORKERS]) for i in range(0, N, WORKERS))

@@ -20,6 +20,7 @@ from models.pi05.head import sample_path
 from models.pi05.parent_control import ParentControl, load_bank
 from models.pi05.policy import Action, Language, N, Vision
 from models.pi05.train import init_models, restore
+from report import libero_starts, validate_resume
 
 
 class Single:
@@ -399,8 +400,12 @@ def run(a, variant_loader=load_variants, *, pool_factory=Pool):
         dump(spec, config)
     path = a.out / "trials.jsonl"
     rows = read_rows(path)
-    done = {(r["task"], r["mode"], r["index"]) for r in rows}
-    assert len(done) == len(rows)
+    if a.suite == "libero_90":
+        starts = {t: libero_starts(getattr(a, "task_root", "data"), t, a.offset, a.trials) for t in a.tasks}
+        done = validate_resume(rows, a.tasks, a.modes, starts, a.suite, a.seed)
+    else:
+        done = {(r["task"], r["mode"], r["index"]) for r in rows}
+        assert len(done) == len(rows)
     start = time.perf_counter()
     expected = a.trials * len(a.tasks) * len(a.modes)
     if expected == len(done) and (a.out / "summary.json").exists():

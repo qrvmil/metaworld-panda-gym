@@ -10,7 +10,7 @@ from analysis.metaworld import rates as metaworld_rates
 from analysis.panda import source_rates
 from analysis.tables import panda_transfer
 from analysis.transfer import exact_mcnemar, paired_tests
-from report import aggregate, matched, read_trials
+from report import aggregate, libero_starts, matched, read_trials, validate_resume
 from run import EXPERIMENTS, environment, jobs, label, parse
 
 
@@ -339,7 +339,127 @@ class Reporting(unittest.TestCase):
             for count in (1, 2):
                 (root / "trials.jsonl").write_text((json.dumps(sample) + "\n") * count)
                 with self.assertRaises(ValueError):
-                    read_trials(root, cfg, [1], "auto_old")
+                    read_trials(root, cfg, [1], "auto_old", run_root=root)
+
+    def test_libero_uses_the_actual_held_out_start_list(self):
+        cfg = dict(
+            suite="libero_90",
+            resolution=128,
+            tasks=[1],
+            pretrain=[1],
+            unseen=[2],
+            trials=2,
+            seed=7,
+            replan=5,
+            flow_steps=10,
+            pair_modes=True,
+            offset=1,
+        )
+        row = dict(
+            task=1,
+            mode="auto_old",
+            head="1",
+            scores={"1": 1.0},
+            suite="libero_90",
+            seed=7,
+            initial_sha="a",
+            success=True,
+            steps=15,
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            out = root / "results/head/before"
+            out.mkdir(parents=True)
+            data = root / "data/archive/libero_90-1"
+            data.mkdir(parents=True)
+            (data / "meta.json").write_text(
+                json.dumps(dict(suite="libero_90", task=1, starts=[6, 3, 7, 0], excluded=[1, 2]))
+            )
+            (out / "config.json").write_text(json.dumps(dict(cfg, task_root="data/archive")))
+
+            def read(ids):
+                (out / "trials.jsonl").write_text("".join(json.dumps(dict(row, index=i)) + "\n" for i in ids))
+                return read_trials(out, cfg, [1], "auto_old", run_root=root)
+
+            self.assertEqual(set(read([7, 3])), {(1, 7), (1, 3)})
+            for ids in ([6, 3], [7, 0], [1, 2], [True, 3], [3.0, 7]):
+                with self.assertRaises(ValueError):
+                    read(ids)
+            (data / "meta.json").unlink()
+            with self.assertRaisesRegex(ValueError, "Missing LIBERO"):
+                read([3, 7])
+
+    def test_smol_single_uses_smol_metadata(self):
+        cfg = dict(
+            suite="libero_90",
+            resolution=128,
+            tasks=[1],
+            pretrain=[1],
+            unseen=[2],
+            trials=1,
+            seed=7,
+            replan=5,
+            flow_steps=10,
+            pair_modes=True,
+        )
+        row = dict(
+            task=1,
+            mode="single",
+            head="single",
+            scores=None,
+            suite="libero_90",
+            index=9,
+            seed=7,
+            initial_sha="a",
+            success=True,
+            steps=15,
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for path, i in (("data/smol", 9), ("data", 3)):
+                data = root / path / "libero_90-1"
+                data.mkdir(parents=True)
+                (data / "meta.json").write_text(json.dumps(dict(suite="libero_90", task=1, starts=[i])))
+            (root / "config.json").write_text(json.dumps(cfg))
+            (root / "trials.jsonl").write_text(json.dumps(row) + "\n")
+            self.assertIn((1, 9), read_trials(root, cfg, [1], "single", model="smolvla", run_root=root))
+            with self.assertRaisesRegex(ValueError, "Wrong LIBERO starts"):
+                read_trials(root, cfg, [1], "single", run_root=root)
+
+    def test_invalid_libero_split_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder) / "libero_90-1"
+            data.mkdir()
+            meta = dict(suite="libero_90", task=1, starts=[1, 4, 0, 9], excluded=[2])
+            for bad in [
+                dict(task=2),
+                dict(suite="other"),
+                dict(starts=[4, 4, 1]),
+                dict(starts=[1, 2, 4]),
+                dict(starts=[1, 4]),
+                dict(starts=[1, -1, 4]),
+            ]:
+                (data / "meta.json").write_text(json.dumps(meta | bad))
+                with self.assertRaises(ValueError):
+                    libero_starts(folder, 1, 1, 2)
+
+    def test_resume_rejects_stray_cached_starts(self):
+        r = dict(task=1, mode="auto_new", index=3, seed=7, suite="libero_90")
+
+        def cached(rows):
+            return validate_resume(rows, [1], ["auto_new"], {1: [3, 7]}, "libero_90", 7)
+
+        self.assertEqual(cached([r]), {(1, "auto_new", 3)})
+        for bad in [
+            dict(index=1),
+            dict(index=3),
+            dict(suite="another"),
+            dict(seed=9),
+            dict(mode="auto_old"),
+            dict(task=2),
+        ]:
+            with self.assertRaises(ValueError):
+                cached([r, r | bad])
 
 
 if __name__ == "__main__":

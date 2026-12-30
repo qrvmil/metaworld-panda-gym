@@ -53,14 +53,15 @@ def report(args):
     root = Path(args.root) / "results"
     if args.method == "full-sft":
         before, after = [
-            read_trials(root / f"smol-{mode}", cfg, src + dst, "single") for mode in ("parent", "full")
+            read_trials(root / f"smol-{mode}", cfg, src + dst, "single", model="smolvla", run_root=args.root)
+            for mode in ("parent", "full")
         ]
     else:
 
         def collect(mode):
-            return read_trials(root / "smol-old", cfg, src, mode, model="smolvla") | read_trials(
-                root / "smol-new", cfg, dst, mode, model="smolvla"
-            )
+            return read_trials(
+                root / "smol-old", cfg, src, mode, model="smolvla", run_root=args.root
+            ) | read_trials(root / "smol-new", cfg, dst, mode, model="smolvla", run_root=args.root)
 
         before, after = collect("auto_old"), collect("auto_new")
     matched(before, after)

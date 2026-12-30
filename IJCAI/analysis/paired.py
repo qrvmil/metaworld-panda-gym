@@ -145,14 +145,14 @@ def audit(root, step, donor_fits, donor_evals):
     proof = check_fits(cfg, donor_fits, root / "checkpoints/head-base", step)
     tasks = cfg["pretrain"] + cfg["unseen"]
     new = out / f"s{step}"
-    base = read_trials(new, cfg, tasks, "auto_new")
+    base = read_trials(new, cfg, tasks, "auto_new", run_root=root)
     donor = {}
     configs = read(new / "config.json")
     for directory, ids in donor_evals:
         record = read(directory / "config.json")
         for field in ("bank", "method", "expand", "workers", "first", "graph", "dense", "panel_sha"):
             require(record.get(field) == configs.get(field), f"Evaluation differs in {field}")
-        values = read_trials(directory, cfg, ids, "auto_new")
+        values = read_trials(directory, cfg, ids, "auto_new", run_root=root)
         require(not donor.keys() & values.keys(), "Duplicate donor entries")
         donor.update(values)
     rows = compare(cfg, donor, base, step)
