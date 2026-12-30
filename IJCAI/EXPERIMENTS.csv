@@ -10,6 +10,9 @@ LIBERO-90,Initialization,Retain existing routes and initialize new heads from pr
 LIBERO-90,Data and depth,Same 20 tasks with 1 to 40 demos or 1 to 6 final blocks and fixed head selection,python run.py libero_controls all,results/libero_controls.csv
 LIBERO-90,Single layer,Head versus block 17 or 9 on the same 20 tasks with fixed head selection,python run.py libero_location20 all,results/libero_controls.csv
 LIBERO-90,Single layer holdout,Head versus block 17 on the remaining 65 tasks with fixed head selection,python run.py libero_location65 all,results/libero_controls.csv
+LIBERO-90,Bank growth,Paired retention at 5 and 13 and 90 active heads,python -m analysis.growth,results/growth.csv
+LIBERO-90,Demo sensitivity and task filtering,One demonstration per fit with two training seeds and paired scene intervals,python -m analysis.robustness,results/sensitivity.csv
+LIBERO-90,Retention,Acquisition and earlier-task success plus results/same_device.csv for 8 and 12 on the timing GPU,python -m analysis.history,results/retention.csv
 LIBERO-X,Cross-dataset transfer,Add 12 X heads to an existing LIBERO-90 bank,python run.py libero_x all,results/libero_x.csv
 LIBERO-Plus,Camera and robot starts and instructions,Adapt on three clean Object tasks and test 54 variants,python run.py libero_plus all,results/libero_plus.csv
 LIBERO-Industry,Test only,Use the expanded 5+8 LIBERO-90 bank on three tasks,python run.py libero_industry all,results/libero_industry.csv

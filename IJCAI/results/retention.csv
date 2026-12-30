@@ -1,0 +1,9 @@
+model,method,split,tasks,first_measurement,second_measurement,episode_pairs,first_sr_pct,second_sr_pct,kept,gained,lost,identical_actions
+pi0.5,Full SFT,pretrain,5,after 3,after 8,100,15.0,0.0,0,0,15,0
+pi0.5,Full SFT,unseen,3,after 3,after 8,60,18.3333,0.0,0,0,11,0
+pi0.5,Bank + routed head,pretrain,5,after 3,after 8,100,83.0,83.0,83,0,0,100
+pi0.5,Bank + routed head,unseen,3,after 3,after 8,60,53.3333,53.3333,32,0,0,60
+SmolVLA,Full SFT,pretrain,5,before,after 8,100,33.0,0.0,0,0,33,0
+SmolVLA,Shared base + head,pretrain,5,before,after 8,100,33.0,33.0,33,0,0,100
+SmolVLA,Full SFT,unseen,7,on acquisition,next task,140,44.2857,0.0,0,0,62,0
+SmolVLA,Full SFT,unseen,8,on acquisition,after 8,160,38.75,0.0,0,0,62,20

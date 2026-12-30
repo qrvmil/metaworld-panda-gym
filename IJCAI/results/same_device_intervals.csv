@@ -1,0 +1,10 @@
+panel,reference,comparison,scenes,difference_pp,low_pp,high_pp,tasks_won,tasks_tied,tasks_lost
+8,Full SFT,Shared base + head,7,31.25,0.7143,58.125,5,2,1
+8,Full SFT,Bank + routed head,7,37.5,5.0,65.0,6,1,1
+8,Shared base + head,Bank + routed head,7,6.25,0.0,11.5,5,2,1
+12,Full SFT,Shared base + head,9,23.3333,8.3333,36.9231,9,2,1
+12,Full SFT,Bank + routed head,9,22.9167,6.5,38.5714,8,3,1
+12,Shared base + head,Bank + routed head,9,-0.4167,-7.5,5.5,3,5,4
+8 + 12,Full SFT,Shared base + head,13,26.5,11.5909,43.2353,14,4,2
+8 + 12,Full SFT,Bank + routed head,13,28.75,12.6471,46.875,14,4,2
+8 + 12,Shared base + head,Bank + routed head,13,2.25,-3.0556,6.8421,8,7,5

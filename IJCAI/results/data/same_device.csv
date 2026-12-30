@@ -1,0 +1,91 @@
+panel,method,split,task,starts,before,after,gained,lost,identical_actions
+8,Full SFT,pretrain,46,20,17,0,0,17,0
+8,Full SFT,pretrain,50,20,18,0,0,18,0
+8,Full SFT,pretrain,51,20,15,0,0,15,0
+8,Full SFT,pretrain,78,20,13,0,0,13,0
+8,Full SFT,pretrain,81,20,13,0,0,13,0
+8,Full SFT,unseen,48,20,0,0,0,0,0
+8,Full SFT,unseen,49,20,0,0,0,0,0
+8,Full SFT,unseen,52,20,0,0,0,0,0
+8,Full SFT,unseen,74,20,0,0,0,0,0
+8,Full SFT,unseen,28,20,0,19,19,0,0
+8,Full SFT,unseen,44,20,0,0,0,0,0
+8,Full SFT,unseen,70,20,0,0,0,0,0
+8,Full SFT,unseen,6,20,0,8,8,0,0
+8,Shared base + head,pretrain,46,20,17,17,0,0,20
+8,Shared base + head,pretrain,50,20,18,18,0,0,20
+8,Shared base + head,pretrain,51,20,15,15,0,0,20
+8,Shared base + head,pretrain,78,20,13,13,0,0,20
+8,Shared base + head,pretrain,81,20,13,13,0,0,20
+8,Shared base + head,unseen,48,20,0,16,16,0,0
+8,Shared base + head,unseen,49,20,0,8,8,0,0
+8,Shared base + head,unseen,52,20,0,9,9,0,0
+8,Shared base + head,unseen,74,20,0,2,2,0,0
+8,Shared base + head,unseen,28,20,0,19,19,0,0
+8,Shared base + head,unseen,44,20,0,20,20,0,0
+8,Shared base + head,unseen,70,20,0,0,0,0,0
+8,Shared base + head,unseen,6,20,0,3,3,0,0
+8,Bank + routed head,pretrain,46,20,18,18,0,0,20
+8,Bank + routed head,pretrain,50,20,17,17,0,0,20
+8,Bank + routed head,pretrain,51,20,17,17,0,0,20
+8,Bank + routed head,pretrain,78,20,15,15,0,0,20
+8,Bank + routed head,pretrain,81,20,16,16,0,0,20
+8,Bank + routed head,unseen,48,20,0,20,20,0,0
+8,Bank + routed head,unseen,49,20,0,10,10,0,0
+8,Bank + routed head,unseen,52,20,0,8,8,0,0
+8,Bank + routed head,unseen,74,20,0,5,5,0,0
+8,Bank + routed head,unseen,28,20,0,20,20,0,0
+8,Bank + routed head,unseen,44,20,0,20,20,0,0
+8,Bank + routed head,unseen,70,20,0,0,0,0,0
+8,Bank + routed head,unseen,6,20,0,4,4,0,0
+12,Full SFT,pretrain,46,20,17,4,0,13,0
+12,Full SFT,pretrain,50,20,18,2,0,16,0
+12,Full SFT,pretrain,51,20,15,3,1,13,0
+12,Full SFT,pretrain,78,20,13,1,0,12,0
+12,Full SFT,pretrain,81,20,13,4,1,10,0
+12,Full SFT,unseen,75,20,0,0,0,0,0
+12,Full SFT,unseen,84,20,0,3,3,0,0
+12,Full SFT,unseen,71,20,0,0,0,0,0
+12,Full SFT,unseen,26,20,0,0,0,0,0
+12,Full SFT,unseen,20,20,0,0,0,0,0
+12,Full SFT,unseen,3,20,0,0,0,0,0
+12,Full SFT,unseen,25,20,0,3,3,0,0
+12,Full SFT,unseen,18,20,0,0,0,0,0
+12,Full SFT,unseen,86,20,0,0,0,0,0
+12,Full SFT,unseen,29,20,0,6,6,0,0
+12,Full SFT,unseen,30,20,0,0,0,0,0
+12,Full SFT,unseen,80,20,0,3,3,0,0
+12,Shared base + head,pretrain,46,20,17,17,0,0,20
+12,Shared base + head,pretrain,50,20,18,18,0,0,20
+12,Shared base + head,pretrain,51,20,15,15,0,0,20
+12,Shared base + head,pretrain,78,20,13,13,0,0,20
+12,Shared base + head,pretrain,81,20,13,13,0,0,20
+12,Shared base + head,unseen,75,20,0,0,0,0,0
+12,Shared base + head,unseen,84,20,0,10,10,0,0
+12,Shared base + head,unseen,71,20,0,0,0,0,0
+12,Shared base + head,unseen,26,20,0,5,5,0,0
+12,Shared base + head,unseen,20,20,0,20,20,0,0
+12,Shared base + head,unseen,3,20,0,2,2,0,0
+12,Shared base + head,unseen,25,20,0,9,9,0,0
+12,Shared base + head,unseen,18,20,0,1,1,0,0
+12,Shared base + head,unseen,86,20,0,11,11,0,0
+12,Shared base + head,unseen,29,20,0,12,12,0,0
+12,Shared base + head,unseen,30,20,0,1,1,0,0
+12,Shared base + head,unseen,80,20,0,0,0,0,7
+12,Bank + routed head,pretrain,46,20,18,18,0,0,20
+12,Bank + routed head,pretrain,50,20,17,17,0,0,20
+12,Bank + routed head,pretrain,51,20,17,17,0,0,20
+12,Bank + routed head,pretrain,78,20,15,15,0,0,20
+12,Bank + routed head,pretrain,81,20,16,16,0,0,20
+12,Bank + routed head,unseen,75,20,0,0,0,0,0
+12,Bank + routed head,unseen,84,20,0,14,14,0,0
+12,Bank + routed head,unseen,71,20,0,0,0,0,0
+12,Bank + routed head,unseen,26,20,0,3,3,0,0
+12,Bank + routed head,unseen,20,20,0,19,19,0,0
+12,Bank + routed head,unseen,3,20,0,0,0,0,0
+12,Bank + routed head,unseen,25,20,0,9,9,0,0
+12,Bank + routed head,unseen,18,20,0,5,5,0,0
+12,Bank + routed head,unseen,86,20,0,6,6,0,0
+12,Bank + routed head,unseen,29,20,0,12,12,0,0
+12,Bank + routed head,unseen,30,20,0,2,2,0,0
+12,Bank + routed head,unseen,80,20,0,0,0,0,7

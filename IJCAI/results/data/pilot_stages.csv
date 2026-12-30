@@ -1,0 +1,17 @@
+method,split,task,starts,after_three,after_eight,gained,lost,identical_actions
+Full SFT,pretrain,46,20,0,0,0,0,0
+Full SFT,pretrain,50,20,0,0,0,0,0
+Full SFT,pretrain,51,20,0,0,0,0,0
+Full SFT,pretrain,78,20,13,0,0,13,0
+Full SFT,pretrain,81,20,2,0,0,2,0
+Full SFT,unseen,48,20,0,0,0,0,0
+Full SFT,unseen,49,20,0,0,0,0,0
+Full SFT,unseen,52,20,11,0,0,11,0
+Bank + routed head,pretrain,46,20,18,18,0,0,20
+Bank + routed head,pretrain,50,20,17,17,0,0,20
+Bank + routed head,pretrain,51,20,17,17,0,0,20
+Bank + routed head,pretrain,78,20,15,15,0,0,20
+Bank + routed head,pretrain,81,20,16,16,0,0,20
+Bank + routed head,unseen,48,20,18,18,0,0,20
+Bank + routed head,unseen,49,20,8,8,0,0,20
+Bank + routed head,unseen,52,20,6,6,0,0,20

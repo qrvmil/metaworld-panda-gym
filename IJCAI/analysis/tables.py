@@ -427,19 +427,19 @@ def tex(caption, label, headers, rows, align):
     require(rows and all(len(r) == len(headers) == len(align) for r in rows), "Broken table")
     return "\n".join(
         [
-            r"\begin{table}[t]",
+            r"\begin{table}[tbp]",
             r"\centering",
             r"\small",
             r"\setlength{\tabcolsep}{3pt}",
+            r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}" + align + r"@{}}",
+            r"\toprule",
+            " & ".join(headers) + r" \\",
+            r"\midrule",
+            *(" & ".join(map(str, row)) + r" \\" for row in rows),
+            r"\bottomrule",
+            r"\end{tabular*}",
             r"\caption{" + caption + "}",
             r"\label{tab:" + label + "}",
-            r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}" + align + r"@{}}",
-            r"\hline",
-            " & ".join(headers) + r" \\",
-            r"\hline",
-            *(" & ".join(map(str, row)) + r" \\" for row in rows),
-            r"\hline",
-            r"\end{tabular*}",
             r"\end{table}",
             "",
         ]
@@ -466,6 +466,21 @@ def render(summary, cost, sims, routes, controls, paired):
         if r["benchmark"] == "LIBERO" and r["method"] in names
     ]
     content = tex(
+        r"LIBERO-90 success (\%) on the same starts 20--39. Automatic selection among five source heads or 90 heads after one demonstration and 200 updates per new task.",
+        "growth",
+        ["Model", "Tasks", "5 heads", "90 heads"],
+        [
+            (
+                model(r["model"]),
+                ("Pretrain" if r["split"] == "pretrain" else "Unseen") + f" ({r['tasks']})",
+                pct(r["before_sr_pct"]),
+                pct(r["after_sr_pct"]),
+            )
+            for r in routes
+        ],
+        "llrr",
+    )
+    content += tex(
         r"LIBERO success (\%) after one demonstration and 200 updates per new task. Pretrain covers five tasks. Full SFT updates one policy sequentially. Base + head starts from the same policy. The bank starts from five specialists. The 85-task panel includes the smaller panels. We use starts 0--19 for $\pi_{0.5}$ on 8 and 12 new tasks and 20--39 elsewhere.",
         "libero",
         ["Model", "New", "Method", "Pretrain", "Unseen"],
@@ -473,7 +488,7 @@ def render(summary, cost, sims, routes, controls, paired):
         "lrlrr",
     )
     content += tex(
-        r"Adaptation cost on one A100 across 20 LIBERO tasks. Time is the mean per task for 200 updates. Peak memory is the maximum across tasks. Bank construction is excluded.",
+        r"$\pi_{0.5}$, A100 PCIe 80 GB, 20 LIBERO tasks. Mean seconds per task at 200 updates and maximum allocated memory. Sequential full SFT. Head timing includes routing and caching. Excludes bank construction, loading, saving and evaluation.",
         "cost",
         ["Method", "Seconds", "Peak GiB"],
         [

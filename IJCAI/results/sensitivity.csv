@@ -1,0 +1,16 @@
+model,starts,comparison,subset,tasks,scenes,episodes,before_pct,after_pct,delta_pp,scene_low_pp,scene_high_pp,tasks_with_zero_success
+pi0.5,20-39,5_to_90,all,85,20,1700,3.0,26.9412,23.9412,18.2317,30.2247,27
+pi0.5,20-39,5_to_90,outside_first_20,65,20,1300,3.7692,23.7692,20.0,15.0,25.2727,24
+pi0.5,20-39,5_to_90,outside_pilot_scene_and_prompt,52,15,1040,1.9231,23.8462,21.9231,14.6154,29.3519,21
+pi0.5,20-39,fixed_copy_to_tuned,all,85,20,1700,2.8235,28.4118,25.5882,19.8438,31.7949,26
+pi0.5,20-39,fixed_copy_to_tuned,outside_first_20,65,20,1300,3.5385,25.6923,22.1538,16.9355,27.8125,23
+pi0.5,20-39,fixed_copy_to_tuned,outside_pilot_scene_and_prompt,52,15,1040,2.0192,24.8077,22.7885,15.0,30.7319,21
+SmolVLA,20-39,5_to_90,all,85,20,1700,0.7059,25.9412,25.2353,20.357,29.7531,29
+SmolVLA,20-39,5_to_90,outside_first_20,65,20,1300,0.9231,24.6154,23.6923,18.25,28.806,23
+SmolVLA,20-39,5_to_90,outside_pilot_scene_and_prompt,52,15,1040,0.6731,24.1346,23.4615,16.9811,29.5536,21
+pi0.5,0-19,5_to_90,all,85,20,1700,2.4706,32.9412,30.4706,24.8734,35.9877,20
+pi0.5,0-19,5_to_90,outside_first_20,65,20,1300,3.2308,30.6923,27.4615,22.5362,32.197,16
+pi0.5,0-19,5_to_90,outside_pilot_scene_and_prompt,52,15,1040,1.8269,28.3654,26.5385,19.6226,33.3636,13
+pi0.5,0-19,fixed_copy_to_tuned,all,85,20,1700,2.6471,33.2941,30.6471,25.0588,36.131,18
+pi0.5,0-19,fixed_copy_to_tuned,outside_first_20,65,20,1300,3.4615,31.1538,27.6923,22.7586,32.3913,15
+pi0.5,0-19,fixed_copy_to_tuned,outside_pilot_scene_and_prompt,52,15,1040,2.1154,28.6538,26.5385,19.6939,33.2,13

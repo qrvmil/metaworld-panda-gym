@@ -1,0 +1,10 @@
+panel,method,pretrain_sr_pct,unseen_sr_pct
+8,Full SFT,0.0,16.875
+8,Shared base + head,76.0,48.125
+8,Bank + routed head,83.0,54.375
+12,Full SFT,14.0,6.25
+12,Shared base + head,76.0,29.5833
+12,Bank + routed head,83.0,29.1667
+8 + 12,Full SFT,7.0,10.5
+8 + 12,Shared base + head,76.0,37.0
+8 + 12,Bank + routed head,83.0,39.25
