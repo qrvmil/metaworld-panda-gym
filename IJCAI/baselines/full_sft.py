@@ -7,8 +7,11 @@ path and quantized inter-task checkpoint precision match Single inference.
 """
 
 import argparse
+import fcntl
 import hashlib
 import math
+import os
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -118,7 +121,10 @@ def pack(vision, language, action):
     states = {"vision": {}, "language": {}, "action": {}}
     for key, value, dtype in inference_tensors(vision, language, action):
         side, name = key.split(".", 1)
-        states[side][name] = value.detach().to(dtype=dtype)
+        stored = value.detach().to(dtype=dtype)
+        if value.dtype != dtype and not torch.equal(value, stored.to(value.dtype)):
+            raise ValueError(f"Checkpoint would lose precision at {key}")
+        states[side][name] = stored
     return states
 
 
@@ -256,7 +262,114 @@ def train_one(args, task, norm, vision, lang, act, groups, meter):
     )
 
 
+def support_identity(args, task):
+    demos, rows, schedule = support_schedule(task, 1, 1, args.steps, args.batch, args.seed)
+    if (
+        task.meta["task"] != task.id
+        or task.meta["suite"] != "libero_90"
+        or task.meta["split"] != "unseen"
+        or task.train != [1]
+        or demos != [1]
+        or task.meta["frames_per_demo"] != 0
+        or len(rows) != task.meta["lengths"][1]
+        or not np.array_equal(task.arrays["steps"], np.arange(len(rows)))
+    ):
+        raise ValueError(f"Invalid one-shot support for {task.id}")
+    return dict(
+        task=task.id,
+        demo_ids=demos,
+        frames=len(rows),
+        examples=schedule.size,
+        schedule_sha=hashlib.sha256(schedule.tobytes()).hexdigest(),
+        images_sha=sha256(task.path / "images.npy"),
+        arrays_sha=sha256(task.path / "arrays.npz"),
+    )
+
+
+def resume_identity(args, meta):
+    root = Path(__file__).resolve().parents[1]
+    code = [Path(__file__).resolve(), root / "baselines/full_checkpoint.py"]
+    code += [root / "models/pi05" / f"{name}.py" for name in ("data", "finetune", "head", "policy", "train")]
+    support = []
+    for tid in args.tasks:
+        task = Task(tid, root=args.data_root)
+        support.append({**support_identity(args, task), "meta_sha": sha256(task.path / "meta.json")})
+    return dict(
+        version=1,
+        parent=str(args.parent.resolve()),
+        parent_meta_sha=sha256(args.parent / "meta.json"),
+        parent_sha=sha256(args.parent / "weights.safetensors"),
+        base={f.name: sha256(f) for f in sorted(Path(meta["base"]).glob("*.safetensors"))},
+        tokenizer_sha=sha256(Path("data/paligemma_tokenizer.model")),
+        code={str(p.relative_to(root)): sha256(p) for p in code},
+        data_root=str(args.data_root.resolve()),
+        support=support,
+        cuda=torch.version.cuda,
+        cudnn=torch.backends.cudnn.version(),
+        numpy=np.__version__,
+        cublas=os.environ.get("CUBLAS_WORKSPACE_CONFIG"),
+    )
+
+
+def check_history(info, expected, steps):
+    if (
+        any(info.get(k) != v for k, v in expected.items() if k != "meta_sha")
+        or info["history"][-1]["step"] != steps
+        or info["checks"][-1]["step"] != steps
+    ):
+        raise ValueError(f"Wrong support or incomplete updates for task {expected['task']}")
+
+
+def latest_boundary(args, meta, config):
+    path = args.out / "run.json"
+    folders = {args.out / f"after_{tid}": i for i, tid in enumerate(args.tasks, start=1)}
+    saved = set(args.out.glob("after_*"))
+    if not saved.issubset(folders) or (saved and not path.exists()):
+        raise ValueError("Unexpected checkpoint outside the recorded task sequence")
+    if not path.exists():
+        return None, None
+    previous = read(path)
+    if any(previous.get(k) != v for k, v in config.items()):
+        raise ValueError("Full SFT inputs, settings, code or runtime changed")
+    if not saved:
+        return None, None
+    folder = max(saved, key=folders.get)
+    n = folders[folder]
+    receipt = read(folder / "verified.json")
+    m = read(folder / "meta.json")
+    if (
+        receipt["meta_sha"] != sha256(folder / "meta.json")
+        or receipt["task"] != args.tasks[n - 1]
+        or receipt["reload_equal"] is not True
+        or receipt["action_sha"] != m["sft_probe_sha"]
+        or m["sft"] != previous
+        or any(m.get(k) != v for k, v in meta.items())
+        or m["sft_parent"] != str(args.parent)
+        or m["sft_demo_ids"] != [1]
+        or m["sft_steps_per_task"] != args.steps
+        or m["targets_seen"] != args.tasks[:n]
+        or n != len(m["sft_history"])
+    ):
+        raise ValueError(f"Invalid Full SFT boundary at {folder}")
+    for info, expected in zip(m["sft_history"], config["resume_inputs"]["support"][:n], strict=True):
+        check_history(info, expected, args.steps)
+    return folder, m
+
+
 def run(args):
+    if not getattr(args, "resume", False):
+        if getattr(args, "stop_after", None) is not None:
+            raise ValueError("--stop-after requires --resume")
+        return train_sequence(args)
+    if getattr(args, "reset_task", False):
+        raise ValueError("--resume requires sequential Full SFT")
+    args.out.mkdir(exist_ok=True, parents=True)
+    with (args.out / ".full-sft.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return train_sequence(args)
+
+
+def train_sequence(args):
     reproducible_backward()
     torch.manual_seed(args.seed)
     meta = read(args.parent / "meta.json")
@@ -276,22 +389,45 @@ def run(args):
         raise ValueError("An independent SFT run must start from the parent for each task")
     if not args.smoke:
         assert args.steps == 200 and args.batch == 8 and args.seed == 828 and args.warmup == 10
-    if args.out.resolve() == args.parent.resolve() or (args.out / "run.json").exists():
+    resume = getattr(args, "resume", False)
+    stop = getattr(args, "stop_after", None)
+    if stop is None:
+        stop = len(args.tasks)
+    if not 1 <= stop <= len(args.tasks):
+        raise ValueError("Invalid absolute --stop-after position")
+    if args.out.resolve() == args.parent.resolve() or (not resume and (args.out / "run.json").exists()):
         raise FileExistsError(args.out)
     args.out.mkdir(exist_ok=True, parents=True)
+    settings = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
+    cfg = dict(settings=settings, device=torch.cuda.get_device_name(), runtime=str(torch.__version__))
+    boundary = None
+    if resume:
+        for key in ("resume", "stop_after", "save_after"):
+            settings.pop(key, None)
+        cfg["resume_inputs"] = resume_identity(args, meta)
+        cfg["parent_sha"] = cfg["resume_inputs"]["parent_sha"]
+        folder, boundary = latest_boundary(args, meta, cfg)
+    else:
+        cfg["parent_sha"] = sha256(args.parent / "weights.safetensors")
     norm = Norm(**meta["norm"])
     lang, act = init_models(meta, base=meta["base"])
     source = Vision(meta["base"])
-    restore(args.parent, act, lang)
+    if boundary is None:
+        restore(args.parent, act, lang)
+    else:
+        restore_full(folder, source, lang, act)
     sample, ids = probe_sample(Task(args.tasks[0], root=args.data_root), norm)
     ref = probe(source, lang, act, sample, ids)
+    probe_sha = hashlib.sha256(ref.numpy().tobytes()).hexdigest()
+    if boundary is not None and probe_sha != boundary["sft_probe_sha"]:
+        raise ValueError("Restored checkpoint changed the reference prediction")
     vision, groups, excluded = prepare(source, lang, act)
     del source
     restored = probe(vision, lang, act, sample, ids, train=True)
     torch.testing.assert_close(restored, ref, rtol=0.0, atol=0.0)
     counts = {k: sum(p.numel() for p in values) for k, values in groups.items()}
     control = "independent full SFT, reset to shared" if reset else "sequential full SFT, no replay"
-    cfg = dict(
+    cfg.update(
         control=control,
         parameters=sum(counts.values()),
         groups=counts,
@@ -302,24 +438,31 @@ def run(args):
         weight_decay=1.0e-4,
         clip=1.0,
         loss_dims=32,
-        settings={k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
-        parent_sha=sha256(args.parent / "weights.safetensors"),
         parent_parity=True,
-        parent_probe=hashlib.sha256(ref.numpy().tobytes()).hexdigest(),
-        device=torch.cuda.get_device_name(),
-        runtime=str(torch.__version__),
+        parent_probe=probe_sha if boundary is None else boundary["sft"]["parent_probe"],
     )
-    print("full SFT", cfg, flush=True)
-    dump(args.out / "run.json", cfg)
+    record = args.out / "run.json"
+    if record.exists():
+        if read(record) != cfg:
+            raise ValueError("Full SFT parent, optimizer or parameter groups changed")
+    else:
+        dump(record, cfg)
     meter = Energy()
-    history = []
-    for index, tid in enumerate(args.tasks, start=1):
+    history = [] if boundary is None else boundary["sft_history"]
+    first = len(history)
+    print("full SFT", control, "completed", first, "stop", stop, "device", cfg["device"], flush=True)
+    if resume:
+        dump(args.out / "history.json", history)
+    for index, tid in enumerate(args.tasks[first:stop], start=first + 1):
         info = train_one(args, Task(tid, root=args.data_root), norm, vision, lang, act, groups, meter)
+        if resume:
+            check_history(info, cfg["resume_inputs"]["support"][index - 1], args.steps)
         history.append(info)
         dump(args.out / "history.json", history)
-        if index != len(args.tasks) and index not in args.save_after:
+        if index != stop and index not in args.save_after:
             continue
-        folder = args.out / f"after_{tid}"
+        dest = args.out / f"after_{tid}"
+        folder = Path(tempfile.mkdtemp(dir=args.out, prefix=f".after_{tid}.")) if resume else dest
         expected = probe(vision, lang, act, sample, ids, train=True)
         start = sync()
         manifest = save_full(
@@ -344,11 +487,16 @@ def run(args):
                 task=tid,
                 reload_equal=True,
                 action_sha=actual,
+                meta_sha=sha256(folder / "meta.json"),
                 export_s=export_s,
                 bytes=sum(v["bytes"] for v in manifest.values()),
             ),
         )
-        print("verified full checkpoint", folder, "save s", round(export_s, 2), flush=True)
+        if resume:
+            folder.rename(dest)
+        print("verified full checkpoint", dest, "save s", round(export_s, 2), flush=True)
+    if len(history) < len(args.tasks):
+        return
     dump(
         args.out / "complete.json",
         dict(
@@ -367,6 +515,18 @@ def parse():
     p.add_argument("--data-root", type=Path, default=Path("data"))
     p.add_argument("--tasks", type=int, nargs="+", required=True)
     p.add_argument("--save-after", type=int, nargs="*", default=[])
+    p.add_argument(
+        "--resume",
+        action="store_true",
+        default=argparse.SUPPRESS,
+        help="Start or resume one sequential run from the latest verified task boundary.",
+    )
+    p.add_argument(
+        "--stop-after",
+        type=int,
+        default=argparse.SUPPRESS,
+        help="With --resume, checkpoint and stop at this absolute task count.",
+    )
     p.add_argument("--steps", type=int, default=200)
     p.add_argument("--batch", type=int, default=8)
     p.add_argument("--micro", type=int, default=4)

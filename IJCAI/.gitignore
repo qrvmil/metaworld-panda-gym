@@ -12,6 +12,7 @@ __pycache__/
 /smol-transfer/
 /logs/
 /checkpoints/
+/a100/work/
 /reference/
 /paper/*.aux
 /paper/*.out
