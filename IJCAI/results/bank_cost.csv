@@ -1,0 +1,5 @@
+gpu,stage,count,updates_each,total_s,mean_s,median_s
+NVIDIA GeForce RTX 4090,shared,1,9600,2600.52,2600.52,2600.52
+NVIDIA GeForce RTX 4090,specialist,5,500,645.64,129.128,130.5
+NVIDIA GeForce RTX 4090,merge,1,0,5.115,5.115,5.115
+NVIDIA GeForce RTX 4090,head,85,200,448.50692,5.27655,4.78603
