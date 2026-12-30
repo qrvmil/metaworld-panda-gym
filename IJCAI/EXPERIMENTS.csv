@@ -19,6 +19,7 @@ LIBERO-90,Bank preparation,Separate the 9600 shared updates and five specialist 
 LIBERO-90,New preparation logs,Read source and adaptation clocks after libero85 all,python -m analysis.bank_cost --run runs/libero85,runs/libero85/results/bank_cost.csv
 LIBERO-90,Inference,Measure 5 then 13 then 90 heads after libero85 all on an idle GPU,python -m studies.efficiency,runs/libero85/results/inference.json
 LIBERO-90,Inference audit,Extract median warm timings and verify switchback equality,python -m analysis.efficiency --benchmark runs/libero85/results/inference.json,results/data/inference.csv
+LIBERO-90,Task coverage,Same 85 new tasks and 20 paired starts with threshold counts and 170 conditional tests,python -m analysis.coverage,results/task_coverage.csv
 LIBERO-X,Cross-dataset transfer,Add 12 X heads to an existing LIBERO-90 bank,python run.py libero_x all,results/libero_x.csv
 LIBERO-Plus,Camera and robot starts and instructions,Adapt on three clean Object tasks and test 54 variants,python run.py libero_plus all,results/libero_plus.csv
 LIBERO-Industry,Test only,Use the expanded 5+8 LIBERO-90 bank on three tasks,python run.py libero_industry all,results/libero_industry.csv

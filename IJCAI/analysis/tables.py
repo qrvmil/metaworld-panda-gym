@@ -512,7 +512,7 @@ def render(summary, cost, sims, routes, controls, paired):
             )
         )
     content += tex(
-        r"Transfer across simulators. Each benchmark uses its own source bank. The split gives pretrain and unseen task counts. These runs use the native fixed wrist. Step 0 uses only source heads. Step 200 adds one head per new task. Success (\%) includes all 50 held-out starts per task.",
+        r"Separate evaluations in Meta-World and Panda-Gym. Each uses its own source bank. The split gives pretrain and unseen task counts. These runs use the native fixed wrist. Step 0 uses only source heads. Step 200 adds one head per new task. Success (\%) includes all 50 held-out starts per task.",
         "transfer",
         ["Benchmark", "Split", "Steps", "Pretrain", "Unseen"],
         transfer,
