@@ -1,0 +1,16 @@
+steps,panel,standard_sr_pct,pick_bank_sr_pct,change_pp
+0,Push,0.0,64.0,64.0
+0,Controls,0.0,0.0,0.0
+0,All common unseen,0.0,12.8,12.8
+200,Push,0.0,18.0,18.0
+200,Controls,62.0,61.0,-1.0
+200,All common unseen,49.6,52.4,2.8
+500,Push,2.0,20.0,18.0
+500,Controls,72.0,70.5,-1.5
+500,All common unseen,58.0,60.4,2.4
+1000,Push,2.0,12.0,10.0
+1000,Controls,72.5,70.5,-2.0
+1000,All common unseen,58.4,58.8,0.4
+2000,Push,0.0,12.0,12.0
+2000,Controls,71.0,75.0,4.0
+2000,All common unseen,56.8,62.4,5.6

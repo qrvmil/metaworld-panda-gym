@@ -1,0 +1,16 @@
+steps,panel,starts,standard,pick_bank,gains,losses,standard_correct_routes,pick_bank_correct_routes
+0,Push,50,0,32,32,0,,
+0,Controls,200,0,0,0,0,,
+0,All common unseen,250,0,32,32,0,,
+200,Push,50,0,9,9,0,50,50
+200,Controls,200,124,122,11,13,200,200
+200,All common unseen,250,124,131,20,13,250,250
+500,Push,50,1,10,10,1,50,50
+500,Controls,200,144,141,7,10,200,200
+500,All common unseen,250,145,151,17,11,250,250
+1000,Push,50,1,6,6,1,50,50
+1000,Controls,200,145,141,5,9,200,200
+1000,All common unseen,250,146,147,11,10,250,250
+2000,Push,50,0,6,6,0,50,50
+2000,Controls,200,142,150,9,1,200,200
+2000,All common unseen,250,142,156,15,1,250,250

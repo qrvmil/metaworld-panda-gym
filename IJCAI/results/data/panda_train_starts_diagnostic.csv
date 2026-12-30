@@ -1,0 +1,15 @@
+task,split,updates,training_scenes,noise_draws_per_training_scene,training_scene_diagnostic_pct,held_out_scenes,held_out_sr_pct,held_out_nontrivial_sr_pct
+PandaPush-v3,pretrain,0,50,1,88,50,62,58.6957
+PandaPickAndPlace-v3,pretrain,0,50,1,78,50,58,56.25
+PandaReach-v3,unseen,0,1,50,0,50,10,10.0
+PandaSlide-v3,unseen,0,1,50,100,50,6,6.0
+PandaStack-v3,unseen,0,1,50,0,50,22,13.3333
+PandaFlip-v3,unseen,0,1,50,0,50,6,0.0
+PandaReach-v3,unseen,200,1,50,100,50,30,30.0
+PandaSlide-v3,unseen,200,1,50,100,50,6,6.0
+PandaStack-v3,unseen,200,1,50,0,50,10,0.0
+PandaFlip-v3,unseen,200,1,50,4,50,6,0.0
+PandaReach-v3,unseen,2000,1,50,100,50,6,6.0
+PandaSlide-v3,unseen,2000,1,50,100,50,4,4.0
+PandaStack-v3,unseen,2000,1,50,64,50,12,2.2222
+PandaFlip-v3,unseen,2000,1,50,2,50,6,0.0

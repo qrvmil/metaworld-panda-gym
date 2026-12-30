@@ -10,3 +10,13 @@ standard,button-press-topdown-v3,unseen,1,50,0.0,0.0,0.0
 standard,door-open-v3,unseen,1,50,0.0,0.0,0.0
 standard,push-v3,unseen,1,50,8.62959,3.29732,0.0
 standard,pick-place-v3,unseen,1,50,8.70873,4.12304,8.03355
+pick,drawer-open-v3,pretrain,50,50,0.0,0.0,0.0
+pick,pick-place-v3,pretrain,50,50,8.40956,3.88365,7.39338
+pick,button-press-v3,pretrain,50,50,0.0,0.0,0.0
+pick,window-open-v3,pretrain,50,50,0.0,0.0,0.0
+pick,faucet-open-v3,pretrain,50,50,0.0,0.0,0.0
+pick,window-close-v3,unseen,1,50,0.0,0.0,0.0
+pick,faucet-close-v3,unseen,1,50,0.0,0.0,0.0
+pick,button-press-topdown-v3,unseen,1,50,0.0,0.0,0.0
+pick,door-open-v3,unseen,1,50,0.0,0.0,0.0
+pick,push-v3,unseen,1,50,8.62959,3.29732,0.0
